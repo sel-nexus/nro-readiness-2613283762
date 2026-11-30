@@ -20,6 +20,10 @@ Open the local URL printed by Vite. Choose **Continue** on a West Metro team row
 2. **Elena Voss:** Update an evidence row and verify the previous score remains dated. Attach the supported Harbor Point note or another PDF/PNG/JPG to see the two extraction outcomes. The board stores metadata and available text, not bytes.
 3. **Priya Raman:** Open Portside → Approval. Review the supplier/date change and approve it with a rationale of at least 12 characters. Inspect the local ECO workflow and expandable Audit record.
 4. **Andre Cole:** Confirm Civic Center dispatch under the existing authorization for Luis Ortega’s crew of four on 16 May at 07:00. Compare the blocked Portside dispatch and existing Harbor Point hold.
+
+## Pre-dispatch approval revalidation (in progress)
+
+This brownfield enhancement is being implemented in slices. The completed foundation seeds Civic Center authorization `dap_1847_01` with immutable mandatory-evidence and crew-plan values, adds ordered captured-value comparison, and validates the optional lifecycle state. Invalidation commands, Priya's renewal/rejection workflow, review projections, fail-closed dispatch confirmation, and the E2E revalidation journey are not yet complete. See the run's `PLAN.md` and `CHANGELOG.md` for scope and current verification.
 5. **Samira Qureshi:** In Service health select **Service interruption**. On Harbor Point → Prediction, run assessment, then Retry twice. The first retry retains the timestamp; the second recovers assessment without recovering DDL. Restore the baseline from Service health or the account menu; cancel is safe, confirmation discards board edits and leaves Samira signed in.
 
 ## Verify and package

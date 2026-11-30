@@ -295,7 +295,8 @@ export function createStore(storage) {
         }
         validateBoard(next);
         if (!historyUnchanged(board.audit, next.audit)) return invalid();
-      } catch {
+      } catch (error) {
+        console.error(error);
         return invalid();
       }
       const committed = persist(commandId, prepared, read(Object.keys(prepared)));

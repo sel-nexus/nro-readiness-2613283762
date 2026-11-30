@@ -3,6 +3,7 @@ import {useEffect, useRef, useState} from 'react';
 import PropTypes from 'prop-types';
 import {Link} from 'react-router-dom';
 import {executeField, fieldConfirmation, previewField} from '../services/decisions.js';
+import {selectApprovalReview} from '../utils/dispatchApproval.js';
 import {newCommandId} from '../services/evidence.js';
 import {authorize, INTENT} from '../utils/access.js';
 import {formatDate, personName, sitePath} from '../utils/portfolio.js';
@@ -13,7 +14,9 @@ const LABELS = {dispatch: 'Dispatch crew', hold: 'Hold crew', resequence: 'Reseq
 export function FieldStrip({board, site, actor, store, notify}) {
   const field = previewField(board, site, actor);
   const {assignment, option, holdReason, held, reasons, approvals} = field;
+  const approvalReview = selectApprovalReview(board, site.id);
   const [pending, setPending] = useState(null);
+  const [message, setMessage] = useState(null);
   const dialog = useRef(null);
   const trigger = useRef(null);
   const heading = useRef(null);
@@ -48,6 +51,7 @@ export function FieldStrip({board, site, actor, store, notify}) {
   function confirm() {
     const result = executeField(store, pending.input);
     dialog.current.close();
+    if (!result.ok && result.error.message === 'Dispatch not recorded. Approval needs review.') setMessage(result.error.message);
     notify(result.ok ? 'success' : 'error', result.ok ? result.data.message : result.error.message);
   }
 
@@ -73,8 +77,14 @@ export function FieldStrip({board, site, actor, store, notify}) {
         </div>
       </dl>
       {assignment && <p className="font-medium">Crew status: {assignment.state}</p>}
+      {approvalReview?.status === 'Consumed' && <p role="status" className="font-medium">Dispatch authorization consumed.</p>}
+      {approvalReview?.status === 'Consumed' && (
+        <p className="meta">Consumed approval: {approvalReview.approvalId} · guard {board.sites[site.id].dispatchApprovalState.guardRevision} · {formatDate(board.sites[site.id].dispatchApprovalState.approvals.find(item => item.id === approvalReview.approvalId)?.consumedAt, true)}</p>
+      )}
       {holdReason && <p id="field-hold-reason">{holdReason}</p>}
       {approvals.dispatch && <p className="meta">Dispatch approved by Priya Raman · {formatDate(approvals.dispatch.at, true)}</p>}
+      {approvalReview?.status === 'Needs review' && <p role="status" className="text-amber">Dispatch not recorded. Approval needs review.</p>}
+      {message && <p role="status" aria-live="polite">{message}</p>}
       <div className="flex flex-wrap gap-3">
         {Object.entries(LABELS).map(([action, label]) => {
           const reason = reasons[action];

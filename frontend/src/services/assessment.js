@@ -52,7 +52,7 @@ function retained(site, state) {
 }
 
 /** Build an actual replay outcome against the committed board under the storage guard. */
-function replay(board, actor, site, input, signature) {
+function replay(board, actor, site, input, signature, capturedGuardRevision = site.dispatchApprovalState?.guardRevision ?? null) {
   const {faults} = board;
   const mode = input.mode;
   const applicable = site.lifecycle === 'open' && inHorizon(site.plan.plannedDay);
@@ -101,7 +101,16 @@ function replay(board, actor, site, input, signature) {
   const snapshot = captureSnapshot(site, snapshotId);
   for (const row of snapshot.rows) row.quality = rowQuality(row);
   state = probability === null ? 'unavailable' : 'current';
-  const next = {...site, assessment, scoreState: state, rev: site.rev + 1};
+  let next = {...site, assessment, scoreState: state, rev: site.rev + 1};
+  if (capturedGuardRevision !== null) {
+    const stillCurrent = site.dispatchApprovalState?.guardRevision === capturedGuardRevision;
+    if (stillCurrent) {
+      next.dispatchApprovalState = {...next.dispatchApprovalState, assessedRevision: capturedGuardRevision};
+      next.assessment = {...next.assessment, guardRevision: capturedGuardRevision};
+    } else {
+      next.assessment = {...next.assessment, guardRevision: null};
+    }
+  }
   next.risk = deriveReadiness(next, BOARD_AT, nextFaults, snapshot).risk;
   writes.sites = {...board.sites, [site.id]: next};
   writes.audit = appendEvent({...board.audit, replaySeq: seq, snapshots: {...board.audit.snapshots, [snapshotId]: snapshot}},
@@ -141,6 +150,7 @@ export async function runAssessment(store, input = {}) {
   const plans = site.planRev;
   const evidence = site.evidenceRev;
   const faultRev = board.faults.rev;
+  const capturedGuardRevision = site.dispatchApprovalState?.guardRevision ?? null;
   const active = pending.get(store) ?? new Set();
   const key = `${fence.expectedGeneration}:${fence.expectedSessionEpoch}:${siteId}`;
   if (!existing) {
@@ -158,7 +168,7 @@ export async function runAssessment(store, input = {}) {
       if (existing) return Object.hasOwn(live.audit.receipts, commandId) || commandError('STALE_INTENT', STALE);
       return (candidate?.rev === expectedSiteRev && candidate.planRev === plans && candidate.evidenceRev === evidence &&
         live.faults.rev === faultRev && assessmentSignature(candidate) === signature) || commandError('STALE_INTENT', STALE);
-    }}, (live, actor) => replay(live, actor, live.sites[siteId], {commandId, mode}, signature));
+    }}, (live, actor) => replay(live, actor, live.sites[siteId], {commandId, mode}, signature, capturedGuardRevision));
   } catch {
     return commandError('ASSESSMENT_ERROR', 'Could not complete the assessment. No score was confirmed.');
   } finally {

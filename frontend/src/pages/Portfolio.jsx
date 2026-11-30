@@ -9,6 +9,7 @@ import {MODEL, MORNING_SCORE_AT} from '../data/register.js';
 import {SCENARIOS} from '../services/sources.js';
 import {authorize, INTENT} from '../utils/access.js';
 import {FILTERS, formatDate, NO_MATCH, RISK_STYLE, selectPortfolio, sitePath} from '../utils/portfolio.js';
+import {selectReviewSummary} from '../utils/dispatchApproval.js';
 
 const HARBOR = ['NRO-W-1842', 'Harbor Point power blocker'];
 const FOCUS = {
@@ -22,7 +23,11 @@ export default function Portfolio({board, actor, query}) {
   const [chip, setChip] = useState('All');
   const [exception, setException] = useState(null);
   const [sort, setSort] = useState(null);
-  const model = selectPortfolio(board, {query, chip, sort, exception});
+  const reviewSummary = selectReviewSummary(board);
+  const reviewFilterActive = exception === 'dispatch-approvals-needing-review';
+  const model = selectPortfolio(board, {query, chip, sort, exception: reviewFilterActive ? null : exception});
+  const baseVisible = model.visible;
+  const visibleSites = reviewFilterActive ? baseVisible.filter(site => site.dispatchApprovalState?.reviewStatus === 'Needs review') : baseVisible;
   const {program} = board;
   const names = sites => sites.map(site => site.name).join(' and ');
   const stats = [
@@ -53,6 +58,20 @@ export default function Portfolio({board, actor, query}) {
           </Link>
         )}
       </section>
+      {reviewSummary && (
+        <section className="card flex flex-wrap items-center justify-between gap-3 border-l-2 border-amber p-3" aria-label="Dispatch approvals needing review">
+          <p role="status" className="font-medium text-amber">{reviewSummary.summary}</p>
+          <button type="button" className="btn" aria-pressed={reviewFilterActive}
+            onClick={() => { setChip('All'); setException(reviewFilterActive ? null : 'dispatch-approvals-needing-review'); }}>
+            {reviewFilterActive ? 'Show all sites' : 'Review affected sites'}
+          </button>
+          <ul className="flex flex-wrap gap-x-3 gap-y-1">
+            {reviewSummary.siteIds.map(id => (
+              <li key={id}><Link className="text-teal-ink underline" to={`${sitePath(id)}?tab=approval`}>{board.sites[id].name}</Link></li>
+            ))}
+          </ul>
+        </section>
+      )}
       {FOCUS[board.scenario] && (
         <section className="flex flex-wrap items-baseline gap-x-4 gap-y-1" aria-label="Workshop focus">
           <h2 className="meta font-semibold">{SCENARIOS[board.scenario]} workshop focus</h2>
@@ -159,12 +178,12 @@ export default function Portfolio({board, actor, query}) {
           ))}
         </div>
         <p role="status" className="meta">
-          Showing {model.visible.length} of {model.total} sites.{!model.visible.length && query.trim() ? ` ${NO_MATCH}` : ''}
+          Showing {visibleSites.length} of {model.total} sites.{!visibleSites.length && query.trim() ? ` ${NO_MATCH}` : ''}
         </p>
       </section>
       <div className="grid items-start gap-4 min-[1560px]:grid-cols-[minmax(0,1fr)_230px]">
-        <ReadinessTable board={board} sites={model.visible} sort={sort} onSort={changeSort} />
-        <SiteSchematic sites={model.visible} />
+        <ReadinessTable board={board} sites={visibleSites} sort={sort} onSort={changeSort} />
+        <SiteSchematic sites={visibleSites} />
       </div>
       <ProgramPanels board={board} />
     </div>

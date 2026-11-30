@@ -2,6 +2,7 @@
 import {createHash, webcrypto} from 'node:crypto';
 import {afterEach, beforeEach, expect, it, vi} from 'vitest';
 import {PERSON} from '../src/data/people.js';
+import {BOARD_AT} from '../src/data/register.js';
 import {assignOwner, decide, executeField, fieldConfirmation, precautionaryHold, previewApproval, previewField, rank,
   recordApprovalDenial, requestRefresh, siteAudit} from '../src/services/decisions.js';
 import {saveEvidence, siteFence} from '../src/services/evidence.js';
@@ -376,7 +377,7 @@ it('dispatches Civic Center exactly once under the exact legacy approval and rec
   const {store} = open(PERSON.andre);
   const before = store.getSnapshot();
   const input = {...field(store, CIVIC, 'dispatch'), commandId: 'dispatch'};
-  expect(input.approvalId).toBe('approval_1847_0511');
+  expect(input.approvalId).toBe('dap_1847_01');
   expect(executeField(store, {...input, approvalId: 'not-the-reviewed-approval'}).error.code).toBe('STALE_INTENT');
   const result = executeField(store, input);
   expect(result).toMatchObject({ok: true, data: {disposition: 'Dispatched'}});
@@ -384,12 +385,15 @@ it('dispatches Civic Center exactly once under the exact legacy approval and rec
   expect(executeField(store, {...input, approvalId: 'not-the-reviewed-approval'}).error.code).toBe('ID_CONFLICT');
   expect(executeField(store, {...input, commandId: 'duplicate'}).ok).toBe(false);
   const board = store.getSnapshot();
-  expect(board.sites[CIVIC]).toMatchObject({lifecycle: 'dispatched', plan: before.sites[CIVIC].plan, executions: [{approvalId: input.approvalId, evidenceRev: 0}]});
+  expect(board.sites[CIVIC]).toMatchObject({lifecycle: 'dispatched', plan: before.sites[CIVIC].plan,
+    dispatchApprovalState: {reviewStatus: 'Consumed', activeApprovalId: 'dap_1847_01', approvals: [{id: 'dap_1847_01', state: 'Consumed', consumedAt: BOARD_AT}]},
+    executions: [{approvalId: 'dap_1847_01', evidenceRev: 0}]});
   expect(board.program.crew.find(item => item.siteId === CIVIC).state).toBe('Dispatched');
   expect(board.program.eco).toEqual(before.program.eco);
   expect(board.program.failures).toEqual(before.program.failures);
   expect(siteAudit(board, CIVIC).filter(item => item.verb === 'Dispatched')).toEqual([
-    expect.objectContaining({decisionId: input.approvalId, snapshotId: 'snap_1847_0511', executionEvidenceRev: 0}),
+    expect.objectContaining({approvalId: input.approvalId, consumedApprovalId: input.approvalId,
+        snapshotId: 'snap_1847_1540', executionEvidenceRev: 0}),
   ]);
 });
 
@@ -423,7 +427,8 @@ it('blocks field actions across persona or assignment changes and explains fixtu
   expect(store.commit({commandId: 'test-shift'}, board => ({writes: {program: {...board.program, crew: board.program.crew.map(item =>
     item.siteId === CIVIC ? {...item, rev: item.rev + 1, shiftAt: '2026-05-16T08:00:00'} : item)}}})).ok).toBe(true);
   expect(executeField(store, shifted).error.code).toBe('STALE_INTENT');
-  expect(field(store, CIVIC).reasons.dispatch).toContain('No dispatch-specific approval');
+  expect(field(store, CIVIC).reasons.dispatch).toContain('Dispatch authorization no longer matches');
+  expect(field(store, CIVIC, 'dispatch')).toBeNull();
   expect(store.getSnapshot().sites[CIVIC].executions).toEqual([]);
 });
 
@@ -446,8 +451,15 @@ it.each([
   const fresh = {...siteFence(store, blockedBoard, blockedBoard.sites[CIVIC]), commandId: 'fresh-blocked-attempt',
     action: 'dispatch', assignmentId: live.assignment.id, assignmentRev: live.assignment.rev,
     approvalId: live.approvals.dispatch?.id ?? null, expectedFaultRev: blockedBoard.faults.rev};
-  expect(executeField(store, fresh)).toMatchObject({ok: false, error: {code: 'FIELD_BLOCKED', message: expect.stringContaining(reason)}});
-  expect(store.getSnapshot()).toEqual(blockedBoard);
+  const freshResult = executeField(store, fresh);
+  if (['verified Not Ready', 'stale mandatory row'].includes(_label)) {
+    expect(freshResult).toEqual({ok: false, error: {code: 'FIELD_BLOCKED', message: 'Dispatch not recorded. Approval needs review.'}});
+    expect(store.getSnapshot().sites[CIVIC].dispatchApprovalState.reviewStatus).toBe('Needs review');
+    expect(store.getSnapshot().audit.events.filter(event => event.verb === 'Dispatch approval invalidated')).toHaveLength(1);
+  } else {
+    expect(freshResult).toMatchObject({ok: false, error: {code: 'FIELD_BLOCKED', message: expect.stringContaining(reason)}});
+    expect(store.getSnapshot()).toEqual(blockedBoard);
+  }
   expect(siteAudit(store.getSnapshot(), CIVIC).filter(event => event.verb === 'Dispatched')).toEqual([]);
 });
 

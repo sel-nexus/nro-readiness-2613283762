@@ -66,7 +66,12 @@ export function ReadinessTable({board, sites, sort, onSort}) {
                     </span>
                   </td>
                   <td className="px-3 py-2">{site.blocker}</td>
-                  <td className="px-3 py-2">{site.disposition}</td>
+                  <td className="px-3 py-2">
+                    <span>{site.holdActive ? 'Hold' : site.disposition}</span>
+                    {site.dispatchApprovalState?.reviewStatus === 'Needs review' && (
+                      <span className="meta block font-medium text-amber">Approval needs review</span>
+                    )}
+                  </td>
                   <td className="whitespace-nowrap px-3 py-2">{personName(board, site.ownerId)}</td>
                 </tr>
               );

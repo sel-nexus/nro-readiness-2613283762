@@ -166,7 +166,8 @@ it('cancels Civic Center dispatch without a write, then confirms and expands its
   const summary = audit.getByText(/^Dispatched · .* · Andre Cole$/);
   await user.click(summary);
   const event = within(summary.closest('li'));
-  expect(event.getByText('snap_1847_0511')).toBeVisible();
+  expect(event.getByText('snap_1847_1540')).toBeVisible();
+  expect(field.getByText(/Consumed approval: dap_1847_01/)).toBeVisible();
   expect(event.getByText('Working evidence revision at execution').nextElementSibling).toHaveTextContent(/^0$/);
   const snapshot = event.getByText('Assessed prerequisite snapshot');
   expect(snapshot.parentElement).not.toHaveAttribute('open');

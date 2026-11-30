@@ -3,6 +3,7 @@ import {UPLOADS} from '../data/program.js';
 import {BOARD_AT, ROW_ORDER} from '../data/register.js';
 import {authorize, INTENT} from '../utils/access.js';
 import {civilMillis, deriveReadiness, rowQuality} from '../utils/readiness.js';
+import {invalidateChangedApproval} from '../utils/dispatchApproval.js';
 
 export const STATUSES = Object.freeze(['Ready', 'Not Ready', 'In progress', 'Unavailable']);
 export const EXTRACTION_FAILED = 'Couldn’t read text from this file. Upload a text-based PDF or a clear photo of the page.';
@@ -129,8 +130,17 @@ export function saveEvidence(store, input = {}) {
     site.risk = deriveReadiness(site, BOARD_AT, board.faults, board.audit.snapshots[site.assessment?.snapshotId]).risk;
     const audit = appendEvent(board.audit, {id: eventId, siteId: site.id, at: BOARD_AT, actorKind: 'person', actorId: actor.id,
       verb: 'Evidence updated', row, detail: `${row}: ${before.rows[row].status} → ${status} · ${replacement.quality}`});
-    return {writes: {sites: {...board.sites, [site.id]: site}, audit},
-      result: {siteRev: site.rev, evidenceRev: site.evidenceRev, assessmentState: site.scoreState, eventId}};
+    const candidate = {...board, sites: {...board.sites, [site.id]: site}, audit};
+    const invalidation = site.id !== 'NRO-W-1847' || row === 'Civil' || row === 'Workforce'
+      ? {ok: true, data: {changed: false}}
+      : invalidateChangedApproval(candidate, site.id, actor.id);
+    if (!invalidation.ok) return invalidation;
+    const writes = {sites: candidate.sites, audit};
+    if (invalidation.data.writes) Object.assign(writes, invalidation.data.writes);
+    const result = {siteRev: site.rev, evidenceRev: site.evidenceRev, assessmentState: site.scoreState, eventId};
+    if (invalidation.data.changed) result.changedFields = invalidation.data.changedFields;
+    if (invalidation.data.changed) result.approvalState = 'Needs review';
+    return {writes, result};
   });
 }
 

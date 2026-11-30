@@ -3,6 +3,8 @@ import {DIRECTORY, PERSON, USERS} from '../data/people.js';
 import {BOARD_AT, ROW_ORDER, SUPPLIERS} from '../data/register.js';
 import {authorize, INTENT, readAccess} from '../utils/access.js';
 import {civilMillis, deriveReadiness, MANDATORY, REVIEW_BELOW} from '../utils/readiness.js';
+import {CIVIC_CENTER_ID, validDispatchApprovalState} from '../data/dispatchApprovals.js';
+import {compareCapturedApproval, invalidateChangedApproval} from '../utils/dispatchApproval.js';
 import {appendEvent, commandError, siteFence} from './evidence.js';
 
 const DECISIONS = ['approve', 'reject', 'modify', 'override'];
@@ -330,6 +332,18 @@ export function previewField(board, site, actor) {
   const assignment = board.program.crew.find(item => item.siteId === site.id) ?? null;
   const dispatch = applicableApproval(site, assignment, 'dispatch');
   const resequence = applicableApproval(site, assignment, 'resequence');
+  const explicitApprovalState = site.id === CIVIC_CENTER_ID ? site.dispatchApprovalState : null;
+  const explicitApproval = explicitApprovalState?.approvals?.find(item => item.id === explicitApprovalState.activeApprovalId) ?? null;
+  const dispatchAuthority = site.id === CIVIC_CENTER_ID && explicitApproval?.state === 'Valid' ? {
+    id: explicitApproval.id, at: explicitApproval.approvedAt, scope: 'dispatch', explicit: true,
+  } : null;
+  const explicitComparison = explicitApproval ? compareCapturedApproval(explicitApproval, site, assignment) : null;
+  const explicitApprovalError = explicitApprovalState !== null && !validDispatchApprovalState(explicitApprovalState)
+    ? 'Approval state could not be verified. Dispatch remains blocked.'
+    : explicitApproval && explicitApproval.state !== 'Valid' ? 'Dispatch not recorded. Approval needs review.'
+      : explicitApprovalState && !explicitApproval ? 'A current dispatch approval could not be verified.'
+        : explicitApproval && (!explicitComparison?.valid || explicitComparison.changedFields.length > 0)
+          ? 'Dispatch authorization no longer matches the captured evidence or crew plan.' : null;
   const readiness = readinessFor(board, site);
   const confidence = readiness.confidence;
   const needsReview = confidence == null || confidence < REVIEW_BELOW;
@@ -348,12 +362,18 @@ export function previewField(board, site, actor) {
   const heldCrew = /^hold\b|^held\b/i.test(assignment?.state ?? '') || site.executions.some(item => item.action === 'hold' && item.assignmentId === assignment?.id);
   const holdApproval = [...site.decisions].reverse().find(item => item.effectivePlanRev === site.planRev && item.scope.kind === 'hold'
     && ['approve', 'override'].includes(item.verb) && item.actorId === PERSON.priya) ?? null;
-  return {assignment, option, holdReason, held: site.holdActive || heldCrew, approvals: {dispatch, hold: holdApproval, resequence}, reasons: {
+  return {assignment, option, holdReason, held: site.holdActive || heldCrew,
+    approvals: {dispatch: dispatchAuthority ?? dispatch, hold: holdApproval, resequence}, reasons: {
     dispatch: base ?? holdReason ?? (heldCrew ? 'The assigned crew is on hold.' : null)
       ?? (needsReview && !reviewed(dispatch) ? reviewReason : null) ?? (inactive ? 'No active crew assignment.' : null)
       ?? (!readiness.mandatoryReady ? 'Dispatch requires all mandatory evidence to be Current and Ready.' : null)
       ?? (!readiness.current ? 'Dispatch requires a current assessment.' : null)
-      ?? (!dispatch ? 'No dispatch-specific approval matches this crew and plan.' : null),
+      ?? explicitApprovalError
+      ?? (explicitApproval && explicitComparison?.valid && explicitComparison.changedFields.length > 0
+        ? 'Dispatch authorization no longer matches the captured evidence or crew plan.' : null)
+      ?? (explicitApprovalState && explicitApproval?.state === 'Valid' && explicitApproval.guardRevision !== explicitApprovalState.guardRevision
+        ? 'Dispatch authorization revision is stale.' : null)
+      ?? (!(dispatch || dispatchAuthority) && !explicitApprovalState ? 'No dispatch-specific approval matches this crew and plan.' : null),
     hold: base ?? (needsReview && !reviewed(holdApproval) ? reviewReason : null) ?? (inactive ? 'No active crew assignment.' : null)
       ?? (heldCrew ? holdReason ?? 'Crew hold is already recorded.' : null),
     resequence: base ?? (needsReview && !reviewed(resequence) ? reviewReason : null) ?? (inactive ? 'No active crew assignment.' : null)
@@ -388,28 +408,106 @@ export function executeField(store, input = {}) {
     assignmentId, assignmentRev}, (board, actor) => {
     const site = board.sites[input.siteId];
     const field = previewField(board, site, actor);
-    const approval = field.approvals[action];
-    if (board.faults.rev !== input.expectedFaultRev || field.assignment?.id !== assignmentId || (approval?.id ?? null) !== approvalId) {
+    const explicitState = site.id === CIVIC_CENTER_ID ? site.dispatchApprovalState : null;
+    const approval = action === 'dispatch' && site.id === CIVIC_CENTER_ID
+      ? (explicitState?.approvals?.find(item => item.id === explicitState.activeApprovalId) ?? field.approvals[action])
+      : field.approvals[action];
+    const explicitActive = explicitState?.approvals?.find(item => item.id === explicitState.activeApprovalId) ?? null;
+    const isExplicitDispatch = action === 'dispatch' && site.id === CIVIC_CENTER_ID;
+    const liveApprovalId = isExplicitDispatch ? explicitState?.activeApprovalId ?? null : approval?.id ?? null;
+    if (board.faults.rev !== input.expectedFaultRev || field.assignment?.id !== assignmentId || liveApprovalId !== approvalId) {
       return commandError('STALE_INTENT', STALE);
     }
-    if (field.reasons[action]) return commandError('FIELD_BLOCKED', field.reasons[action]);
+    if (isExplicitDispatch && explicitActive?.state === 'Needs review') {
+      return commandError('FIELD_BLOCKED', 'Dispatch not recorded. Approval needs review.');
+    }
+    const captureCheck = isExplicitDispatch && explicitActive?.state === 'Valid'
+      ? compareCapturedApproval(explicitActive, site, field.assignment) : null;
+    if (isExplicitDispatch && explicitActive?.state === 'Valid'
+      && captureCheck?.valid && captureCheck.changedFields.length > 0) {
+      const invalidation = invalidateChangedApproval(board, site.id, actor.id, captureCheck.changedFields);
+      if (!invalidation.ok) return commandError('RECOVERY_REQUIRED', 'Approval state could not be verified. Dispatch remains blocked.');
+      const writes = invalidation.data.writes;
+      const lifecycleAudit = writes.audit ?? board.audit;
+      const staleAudit = eventFor(lifecycleAudit, site, actor, 'Dispatch not recorded',
+        'Dispatch not recorded. Approval needs review.', {...assessed(site), approvalId: explicitActive.id,
+          guardRevision: invalidation.data.guardRevision, changedFields: invalidation.data.changedFields, executionId: null});
+      writes.audit = staleAudit.audit;
+      return {writes, result: {ok: false, error: {code: 'FIELD_BLOCKED', message: 'Dispatch not recorded. Approval needs review.'}}};
+    }
+    const capturedStateChanged = captureCheck?.valid && captureCheck.changedFields.length > 0;
+    if (field.reasons[action] && !(capturedStateChanged || (isExplicitDispatch && !field.approvals.dispatch && explicitActive
+      && explicitState?.activeApprovalId === input.approvalId && explicitActive.state === 'Valid'
+      && field.reasons[action] === 'No dispatch-specific approval matches this crew and plan.'))) {
+      return commandError('FIELD_BLOCKED', field.reasons[action]);
+    }
+    if (action === 'dispatch' && site.id === CIVIC_CENTER_ID) {
+      if (!validDispatchApprovalState(explicitState) || !explicitActive || explicitState.activeApprovalId !== input.approvalId
+        || explicitActive.scope !== 'dispatch' || explicitActive.state !== 'Valid'
+        || explicitActive.guardRevision !== explicitState.guardRevision
+        || explicitState.assessedRevision !== explicitState.guardRevision
+        || (explicitState.guardRevision > 0 && site.assessment?.guardRevision !== explicitState.guardRevision)
+        || !field.assignment || explicitActive.assignmentId !== field.assignment.id) {
+        const candidate = {...board, sites: {...board.sites, [site.id]: {...site, rows: site.rows, plan: site.plan}}};
+        const recheck = explicitState && validDispatchApprovalState(explicitState)
+          ? compareCapturedApproval(explicitActive, site, field.assignment) : {valid: false, changedFields: []};
+        if (recheck.valid && recheck.changedFields.length && explicitActive?.state === 'Valid') {
+          const invalidation = invalidateChangedApproval(candidate, site.id, actor.id, recheck.changedFields);
+          if (!invalidation.ok) return commandError('RECOVERY_REQUIRED', 'Approval state could not be verified. Dispatch remains blocked.');
+          const writes = invalidation.data.writes;
+           const auditBase = writes.audit ?? board.audit;
+           const staleAudit = eventFor(auditBase, site, actor, 'Dispatch not recorded', 'Dispatch not recorded. Approval needs review.',
+             {...assessed(site), approvalId: explicitActive.id, guardRevision: invalidation.data.guardRevision,
+               changedFields: invalidation.data.changedFields, executionId: null});
+           writes.audit = staleAudit.audit;
+           return {writes, result: {ok: false, error: {code: 'FIELD_BLOCKED', message: 'Dispatch not recorded. Approval needs review.'}}};
+        }
+        return commandError('FIELD_BLOCKED', 'Dispatch authorization could not be verified. Dispatch remains blocked.');
+      }
+      const captured = compareCapturedApproval(explicitActive, site, field.assignment);
+      if (!captured.valid) return commandError('RECOVERY_REQUIRED', 'Approval comparison is unavailable. Dispatch remains blocked.');
+      if (captured.changedFields.length) {
+        const invalidation = invalidateChangedApproval(board, site.id, actor.id, captured.changedFields);
+        if (!invalidation.ok) return commandError('RECOVERY_REQUIRED', 'Approval state could not be verified. Dispatch remains blocked.');
+        const writes = invalidation.data.writes;
+        const auditBase = writes.audit ?? board.audit;
+        const staleAudit = eventFor(auditBase, site, actor, 'Dispatch not recorded', 'Dispatch not recorded. Approval needs review.',
+          {...assessed(site), approvalId: explicitActive.id, guardRevision: invalidation.data.guardRevision,
+            changedFields: invalidation.data.changedFields, executionId: null});
+        writes.audit = staleAudit.audit;
+        return {writes, result: {ok: false, error: {code: 'FIELD_BLOCKED', message: 'Dispatch not recorded. Approval needs review.'}}};
+      }
+    }
     const dispatch = action === 'dispatch';
     const hold = action === 'hold';
     const disposition = dispatch ? 'Dispatched' : hold ? 'Hold' : 'Approved — resequence';
     const frozenApproval = approval && board.audit.events.find(event => event.decisionId === approval.id);
-    const context = approval ? {snapshotId: approval.assessmentRef, model: frozenApproval?.model ?? null,
-      correlationId: frozenApproval?.correlationId ?? null, output: frozenApproval?.output ?? null, confidence: frozenApproval?.confidence ?? null}
-      : assessed(site);
-    const execution = {id: `exec_${board.audit.nextSeq}`, action, actorId: actor.id, at: BOARD_AT, assignmentId, approvalId,
-      planRev: site.planRev, evidenceRev: site.evidenceRev, snapshotId: context.snapshotId};
+    const consumedState = dispatch && site.id === CIVIC_CENTER_ID && explicitActive ? {...explicitState, reviewStatus: 'Consumed',
+      approvals: explicitState.approvals.map(item => item.id === explicitActive.id
+        ? {...item, state: 'Consumed', consumedAt: BOARD_AT} : item)} : null;
+    const context = consumedState ? {snapshotId: explicitActive.assessmentSnapshotId ?? explicitActive.snapshot?.assessment?.snapshotId ?? site.assessment?.snapshotId ?? null,
+      model: explicitActive.assessmentModel ?? site.assessment?.model ?? null,
+      correlationId: explicitActive.assessmentCorrelationId ?? site.assessment?.correlationId ?? null,
+      output: explicitActive.snapshot?.assessment?.probability ?? null,
+      confidence: explicitActive.snapshot?.assessment?.confidence ?? null}
+      : approval ? {snapshotId: approval.assessmentRef, model: frozenApproval?.model ?? null,
+        correlationId: frozenApproval?.correlationId ?? null, output: frozenApproval?.output ?? null, confidence: frozenApproval?.confidence ?? null}
+        : assessed(site);
+    const executionApprovalId = action === 'dispatch' && site.id === CIVIC_CENTER_ID ? explicitActive.id : approvalId;
+    const execution = {id: `exec_${board.audit.nextSeq}`, action, actorId: actor.id, at: BOARD_AT, assignmentId,
+      approvalId: executionApprovalId, planRev: site.planRev, evidenceRev: site.evidenceRev, snapshotId: context.snapshotId};
     const crew = {...field.assignment, rev: assignmentRev + 1, state: dispatch ? 'Dispatched' : hold || site.holdActive ? 'Hold' : 'Resequenced'};
     if (action === 'resequence') Object.assign(crew, {leadId: approval.scope.crewLeadId, size: approval.scope.crewSize,
       shiftAt: approval.scope.shiftAt, shiftDay: approval.scope.plannedDay});
     const next = {...site, rev: site.rev + 1, disposition, lifecycle: dispatch ? 'dispatched' : site.lifecycle,
-      holdActive: hold || site.holdActive, executions: [...site.executions, execution]};
+      holdActive: hold || site.holdActive, executions: [...site.executions, execution],
+      ...(consumedState ? {dispatchApprovalState: consumedState} : {})};
     const message = dispatch ? `Disposition updated. Crew dispatched to ${site.name}.` : hold ? `Crew hold recorded for ${site.name}.` : `Crew resequence recorded for ${site.name}.`;
     const event = eventFor(board.audit, site, actor, dispatch ? 'Dispatched' : 'Disposition', message,
-      {...context, decisionId: approvalId, executionEvidenceRev: site.evidenceRev, executionId: execution.id});
+      {...context, decisionId: consumedState ? null : approvalId,
+        ...(consumedState ? {approvalId: explicitActive.id, guardRevision: explicitState.guardRevision,
+          consumedApprovalId: explicitActive.id} : {}),
+        executionEvidenceRev: site.evidenceRev, executionId: execution.id});
     return {writes: {sites: {...board.sites, [site.id]: next}, audit: event.audit,
       program: {...board.program, crew: board.program.crew.map(item => item.id === assignmentId ? crew : item)}},
     result: {disposition, executionId: execution.id, eventId: event.id, message}};

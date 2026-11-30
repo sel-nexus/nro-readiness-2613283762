@@ -3,6 +3,7 @@ import {useEffect, useRef} from 'react';
 import PropTypes from 'prop-types';
 import {Link, useLocation, useNavigate} from 'react-router-dom';
 import {ApprovalPanel} from '../components/ApprovalPanel.jsx';
+import {DispatchApprovalCard} from '../components/DispatchApprovalCard.jsx';
 import {AuditPanel} from '../components/AuditPanel.jsx';
 import {EvidenceMatrix} from '../components/EvidenceMatrix.jsx';
 import {FieldStrip} from '../components/FieldStrip.jsx';
@@ -12,6 +13,7 @@ import {Icon} from '../components/icons.jsx';
 import {BOARD_AT, SUPPLIERS} from '../data/register.js';
 import {formatDate, personName, RISK_STYLE, sitePath} from '../utils/portfolio.js';
 import {confidenceBand, deriveReadiness} from '../utils/readiness.js';
+import {selectApprovalReview} from '../utils/dispatchApproval.js';
 
 const TABS = [['evidence', 'Evidence'], ['prediction', 'Prediction'], ['action', 'Blockers and action'], ['approval', 'Approval'], ['audit', 'Audit']];
 
@@ -35,6 +37,7 @@ export default function SiteWorkspace({board, site, actor, store, notify}) {
   const notes = [...site.notes].reverse().sort((a, b) => b.at.localeCompare(a.at));
   const auditCount = board.audit.events.filter(event => event.siteId === site.id).length;
   const crewRev = board.program.crew.find(item => item.siteId === site.id)?.rev ?? null;
+  const approvalReview = selectApprovalReview(board, site.id);
   const props = {board, site, actor, store, notify, readiness, target};
 
   useEffect(() => {
@@ -74,6 +77,12 @@ export default function SiteWorkspace({board, site, actor, store, notify}) {
             {risk}
           </span>
         </div>
+        {approvalReview?.status === 'Needs review' && (
+          <div className="flex flex-wrap items-center justify-between gap-2 border-l-2 border-amber bg-amber-wash/40 p-3" role="status" aria-live="polite">
+            <p className="text-amber">Evidence or the dispatch plan changed after approval. Program manager review is required before dispatch.</p>
+            <Link to={`${sitePath(site.id)}?tab=approval`} className="font-medium text-teal-ink underline">Review dispatch approval</Link>
+          </div>
+        )}
         <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" id="site-plan" tabIndex={-1}>
           <div>
             <dt className="meta">Planned installation</dt>
@@ -128,7 +137,10 @@ export default function SiteWorkspace({board, site, actor, store, notify}) {
           </div>
         )}
         {tab === 'approval' && (
-          <ApprovalPanel key={JSON.stringify([site.rev, board.faults.rev, crewRev, optionId])} {...props} optionId={optionId} />
+          <div className="space-y-3">
+            {approvalReview && <DispatchApprovalCard board={board} site={site} actor={actor} store={store} notify={notify} />}
+            <ApprovalPanel key={JSON.stringify([site.rev, board.faults.rev, crewRev, optionId])} {...props} optionId={optionId} />
+          </div>
         )}
         {tab === 'audit' && <AuditPanel {...props} />}
       </section>

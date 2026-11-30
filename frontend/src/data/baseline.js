@@ -2,6 +2,8 @@
 import {DIRECTORY, freezeTree, PERSON, USERS} from './people.js';
 import {ACTIVITIES, NOTES, PROGRAM, UPLOADS} from './program.js';
 import {civil, MODEL, MORNING_SCORE_AT, REGISTER, ROW_ORDER, SUPPLIERS} from './register.js';
+import {rowQuality} from '../utils/readiness.js';
+import {makeDispatchApprovalBaseline, validDispatchApprovalState} from './dispatchApprovals.js';
 
 export const BOARD_KEYS = Object.freeze(['scenario', 'sites', 'program', 'audit', 'uploads', 'faults']);
 const CIVIC = 'NRO-W-1847';
@@ -37,6 +39,8 @@ function assemble() {
     snapshots[id] = captureSnapshot(site, id);
   }
   snapshots[CIVIC_LEGACY] = captureSnapshot(sites[CIVIC], CIVIC_LEGACY);
+  snapshots.snap_1847_1540 = {...structuredClone(snapshots.snap_1847_0934),
+    id: 'snap_1847_1540', planRev: 0, evidenceRev: 0};
   const plan = sites[CIVIC].plan;
   const {id: assignmentId, leadId: crewLeadId, size: crewSize, shiftAt} = PROGRAM.crew.find(row => row.siteId === CIVIC);
   sites[CIVIC].decisions.push({id: CIVIC_APPROVAL, proposalId: 'rec_1847', verb: 'approve', actorId: PERSON.priya,
@@ -69,6 +73,9 @@ function assemble() {
       siteId: site.id, actorKind: 'model', actorId: 'model', verb: 'Scored', model: MODEL, correlationId,
       snapshotId, output, confidence, detail: `${output === null ? 'Unavailable' : `${output}%`} / confidence ${confidence}% / ${correlationId}`});
   }
+  sites[CIVIC].dispatchApprovalState = makeDispatchApprovalBaseline()[CIVIC];
+  sites[CIVIC].assessment.guardRevision = 0;
+  sites[CIVIC].assessment.guardRevision = 0;
   return {users: USERS, session: null, scenario: 'A', sites, program: PROGRAM, uploads: UPLOADS,
     audit: {nextSeq: events.length + 1, replaySeq: 0, generation: 0, events, snapshots, receipts: {}},
     faults: {rev: 0, assessmentDown: false, retryFailuresRemaining: 0, ddlOverride: null,
@@ -132,7 +139,8 @@ export function validateBoard({users, session, scenario, sites, program, uploads
       && ['open', 'dispatched', 'on_air'].includes(site.lifecycle) && (site.ownerId === null || hasActor(site.ownerId))
       && record(site.rows) && Object.keys(site.rows).join() === ROW_ORDER.join()
       && ROW_ORDER.every(row => validRow(site.rows[row]) && site.rows[row].row === row && hasActor(site.rows[row].ownerId))
-      && [site.notes, site.decisions, site.executions].every(Array.isArray));
+      && [site.notes, site.decisions, site.executions].every(Array.isArray)
+      && (site.dispatchApprovalState === undefined || validDispatchApprovalState(site.dispatchApprovalState)));
     requireValid(site.assessment === null || (site.assessment.siteId === id && hasSnapshot(site.assessment.snapshotId, id)
       && counter(site.assessment.confidence) && site.assessment.confidence <= 100
       && (site.assessment.probability === null || (counter(site.assessment.probability) && site.assessment.probability <= 100))));
@@ -144,7 +152,8 @@ export function validateBoard({users, session, scenario, sites, program, uploads
       decisions.set(item.id, id);
     }
     for (const item of site.executions) requireValid(hasActor(item.actorId) && crew[item.assignmentId]?.siteId === id
-      && (item.approvalId == null || decisions.get(item.approvalId) === id)
+      && (item.approvalId == null || decisions.get(item.approvalId) === id
+        || site.dispatchApprovalState?.approvals.some(approval => approval.id === item.approvalId))
       && (item.snapshotId == null || hasSnapshot(item.snapshotId, id)));
   }
   for (const [id, snap] of Object.entries(snapshots)) requireValid(snap.id === id && hasSite(snap.siteId) && validPlan(snap.plan)
@@ -157,7 +166,17 @@ export function validateBoard({users, session, scenario, sites, program, uploads
       && (event.siteId == null || hasSite(event.siteId) || historical.has(event.siteId))
       && (event.snapshotId == null || hasSnapshot(event.snapshotId, event.siteId))
       && (event.decisionId == null || decisions.get(event.decisionId) === event.siteId)
-      && (event.workflowId == null || program.eco[event.workflowId]?.siteId === event.siteId));
+      && (event.workflowId == null || program.eco[event.workflowId]?.siteId === event.siteId)
+      && (event.approvalId == null || sites[event.siteId]?.dispatchApprovalState?.approvals.some(approval => approval.id === event.approvalId))
+      && (event.consumedApprovalId == null || sites[event.siteId]?.dispatchApprovalState?.approvals.some(approval => approval.id === event.consumedApprovalId))
+      && (event.guardRevision == null || counter(event.guardRevision))
+      && (event.actorKind !== 'person' || hasActor(event.actorId))
+      && (event.actorKind !== 'source' || event.actorId === 'ddl' || event.actorId === 'local-source')
+      && (event.predecessorId == null || decisions.has(event.predecessorId) || event.approvalId != null)
+      && (event.successorId == null || typeof event.successorId === 'string')
+      && (event.rationale == null || typeof event.rationale === 'string')
+      && (event.changedFields == null || (Array.isArray(event.changedFields) && event.changedFields.every(field => typeof field === 'string')))
+      && (event.snapshotId == null || hasSnapshot(event.snapshotId, event.siteId)));
     eventIds.add(event.id);
     lastSeq = event.seq;
   }
@@ -176,7 +195,7 @@ const SEED = freezeTree(assemble());
 validateBoard(SEED);
 const seedSites = Object.values(SEED.sites);
 const scores = SEED.audit.events.filter(event => event.verb === 'Scored');
-requireValid(SEED.program.morning.length === 37 && Object.keys(SEED.audit.snapshots).length === 17
+requireValid(SEED.program.morning.length === 37 && Object.keys(SEED.audit.snapshots).length === 18
   && scores.filter(event => event.at === MORNING_SCORE_AT).length === 14
   && scores.length === 17 && SEED.audit.events.length === 50
   && seedSites.reduce((n, site) => n + site.notes.length, 0) === 11 && Object.keys(SEED.uploads).length === 5

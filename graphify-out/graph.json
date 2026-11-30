@@ -1,6 +1,51 @@
 {
   "nodes": [
     {
+      "id": "changelog",
+      "label": "CHANGELOG.md",
+      "file_type": "document",
+      "node_kind": "page",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "changelog_changelog",
+      "label": "Changelog",
+      "file_type": "document",
+      "node_kind": "heading",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "changelog_pre_dispatch_approval_revalidation",
+      "label": "Pre-Dispatch Approval Revalidation",
+      "file_type": "document",
+      "node_kind": "heading",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "changelog_slice_1_approval_snapshot_foundation",
+      "label": "Slice 1 \u2014 Approval snapshot foundation",
+      "file_type": "document",
+      "node_kind": "heading",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "changelog_verification_so_far",
+      "label": "Verification so far",
+      "file_type": "document",
+      "node_kind": "heading",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
       "id": "frontend_e2e_access_spec",
       "label": "access.spec.js",
       "file_type": "code",
@@ -1116,7 +1161,7 @@
       "label": "BOARD_KEYS",
       "file_type": "code",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L6",
+      "source_location": "L7",
       "_origin": "ast",
       "community": 4
     },
@@ -1125,7 +1170,7 @@
       "label": "captureSnapshot()",
       "file_type": "code",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L13",
+      "source_location": "L14",
       "_callable": true,
       "_origin": "ast",
       "community": 6
@@ -1135,7 +1180,7 @@
       "label": "assemble()",
       "file_type": "code",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L24",
+      "source_location": "L25",
       "_callable": true,
       "_origin": "ast",
       "community": 6
@@ -1145,7 +1190,7 @@
       "label": "record()",
       "file_type": "code",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L79",
+      "source_location": "L81",
       "_callable": true,
       "_origin": "ast",
       "community": 6
@@ -1155,7 +1200,7 @@
       "label": "owns()",
       "file_type": "code",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L81",
+      "source_location": "L83",
       "_callable": true,
       "_origin": "ast",
       "community": 6
@@ -1165,7 +1210,7 @@
       "label": "counter()",
       "file_type": "code",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L83",
+      "source_location": "L85",
       "_callable": true,
       "_origin": "ast",
       "community": 2
@@ -1175,7 +1220,7 @@
       "label": "requireValid()",
       "file_type": "code",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L85",
+      "source_location": "L87",
       "_callable": true,
       "_origin": "ast",
       "community": 6
@@ -1185,7 +1230,7 @@
       "label": "validateAccess()",
       "file_type": "code",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L90",
+      "source_location": "L92",
       "_callable": true,
       "_origin": "ast",
       "community": 6
@@ -1195,7 +1240,7 @@
       "label": "validateBoard()",
       "file_type": "code",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L102",
+      "source_location": "L104",
       "_callable": true,
       "_origin": "ast",
       "community": 6
@@ -1205,7 +1250,7 @@
       "label": "SEED",
       "file_type": "code",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L175",
+      "source_location": "L186",
       "_origin": "ast",
       "community": 6
     },
@@ -1214,7 +1259,7 @@
       "label": "seedSites",
       "file_type": "code",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L177",
+      "source_location": "L188",
       "_origin": "ast",
       "community": 6
     },
@@ -1223,7 +1268,7 @@
       "label": "scores",
       "file_type": "code",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L178",
+      "source_location": "L189",
       "_origin": "ast",
       "community": 6
     },
@@ -1232,10 +1277,92 @@
       "label": "makeBaseline()",
       "file_type": "code",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L188",
+      "source_location": "L199",
       "_callable": true,
       "_origin": "ast",
       "community": 2
+    },
+    {
+      "id": "frontend_src_data_dispatchapprovals",
+      "label": "dispatchApprovals.js",
+      "file_type": "code",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_data_dispatchapprovals_civic_center_id",
+      "label": "CIVIC_CENTER_ID",
+      "file_type": "code",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_data_dispatchapprovals_baseline_approval_id",
+      "label": "BASELINE_APPROVAL_ID",
+      "file_type": "code",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_data_dispatchapprovals_baseline_snapshot_id",
+      "label": "BASELINE_SNAPSHOT_ID",
+      "file_type": "code",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_data_dispatchapprovals_evidence",
+      "label": "evidence",
+      "file_type": "code",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_data_dispatchapprovals_approvedsnapshot",
+      "label": "approvedSnapshot",
+      "file_type": "code",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_data_dispatchapprovals_baselineapproval",
+      "label": "baselineApproval",
+      "file_type": "code",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L34",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_data_dispatchapprovals_dispatch_approvals",
+      "label": "DISPATCH_APPROVALS",
+      "file_type": "code",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L53",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_data_dispatchapprovals_makedispatchapprovalbaseline",
+      "label": "makeDispatchApprovalBaseline()",
+      "file_type": "code",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L68",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_data_dispatchapprovals_validdispatchapprovalstate",
+      "label": "validDispatchApprovalState()",
+      "file_type": "code",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L73",
+      "_callable": true,
+      "_origin": "ast"
     },
     {
       "id": "frontend_src_data_people",
@@ -1824,7 +1951,7 @@
       "label": "runAssessment()",
       "file_type": "code",
       "source_file": "frontend/src/services/assessment.js",
-      "source_location": "L122",
+      "source_location": "L131",
       "_callable": true,
       "_origin": "ast"
     },
@@ -1833,7 +1960,7 @@
       "label": "keepLastScore()",
       "file_type": "code",
       "source_file": "frontend/src/services/assessment.js",
-      "source_location": "L170",
+      "source_location": "L180",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2102,7 +2229,7 @@
       "label": "STATUSES",
       "file_type": "code",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L7",
+      "source_location": "L8",
       "_origin": "ast"
     },
     {
@@ -2110,7 +2237,7 @@
       "label": "EXTRACTION_FAILED",
       "file_type": "code",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L8",
+      "source_location": "L9",
       "_origin": "ast"
     },
     {
@@ -2118,7 +2245,7 @@
       "label": "TYPES",
       "file_type": "code",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L9",
+      "source_location": "L10",
       "_origin": "ast"
     },
     {
@@ -2126,7 +2253,7 @@
       "label": "SHA256_ROUNDS",
       "file_type": "code",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L12",
+      "source_location": "L13",
       "_origin": "ast"
     },
     {
@@ -2134,7 +2261,7 @@
       "label": "rotateRight()",
       "file_type": "code",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L24",
+      "source_location": "L25",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2143,7 +2270,7 @@
       "label": "receiptDigest()",
       "file_type": "code",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L35",
+      "source_location": "L36",
       "_callable": true,
       "metadata": {
         "unresolved_calls": [
@@ -2151,19 +2278,19 @@
             "callee": "set",
             "receiver_type": "Uint8Array",
             "lang": "typescript",
-            "line": "L38"
+            "line": "L39"
           },
           {
             "callee": "setUint32",
             "receiver_type": "DataView",
             "lang": "typescript",
-            "line": "L41"
+            "line": "L42"
           },
           {
             "callee": "getUint32",
             "receiver_type": "DataView",
             "lang": "typescript",
-            "line": "L46"
+            "line": "L47"
           }
         ]
       },
@@ -2174,7 +2301,7 @@
       "label": "commandError()",
       "file_type": "code",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L68",
+      "source_location": "L69",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2183,7 +2310,7 @@
       "label": "newCommandId()",
       "file_type": "code",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L71",
+      "source_location": "L72",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2192,7 +2319,7 @@
       "label": "siteFence()",
       "file_type": "code",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L76",
+      "source_location": "L77",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2201,7 +2328,7 @@
       "label": "evidenceCommand()",
       "file_type": "code",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L82",
+      "source_location": "L83",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2210,7 +2337,7 @@
       "label": "appendEvent()",
       "file_type": "code",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L90",
+      "source_location": "L91",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2219,7 +2346,7 @@
       "label": "saveEvidence()",
       "file_type": "code",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L102",
+      "source_location": "L103",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2228,7 +2355,7 @@
       "label": "attachEvidence()",
       "file_type": "code",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L145",
+      "source_location": "L155",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2496,6 +2623,226 @@
       "_callable": true,
       "_origin": "ast",
       "community": 3
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval",
+      "label": "dispatchApproval.js",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_evidence_order",
+      "label": "EVIDENCE_ORDER",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_evidence_fields",
+      "label": "EVIDENCE_FIELDS",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_plan_fields",
+      "label": "PLAN_FIELDS",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_findcapturedassignment",
+      "label": "findCapturedAssignment()",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L12",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_isrecord",
+      "label": "isRecord()",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L18",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_normalized",
+      "label": "normalized()",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L23",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_comparefield",
+      "label": "compareField()",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L28",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_comparecapturedapproval",
+      "label": "compareCapturedApproval()",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L43",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_captureapprovalsnapshot",
+      "label": "captureApprovalSnapshot()",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L77",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_createbaselinedispatchapprovalstate",
+      "label": "createBaselineDispatchApprovalState()",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L106",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_validateapprovalstate",
+      "label": "validateApprovalState()",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L111",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_migrateciviccenterapproval",
+      "label": "migrateCivicCenterApproval()",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L116",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_migratedispatchapprovalstates",
+      "label": "migrateDispatchApprovalStates()",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L136",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_approvalcomparisonorder",
+      "label": "approvalComparisonOrder()",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L145",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_commanderror",
+      "label": "commandError()",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L150",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_makelifecycleevent",
+      "label": "makeLifecycleEvent()",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L155",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_invalidatechangedapproval",
+      "label": "invalidateChangedApproval()",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L181",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_stampassessedrevision",
+      "label": "stampAssessedRevision()",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L224",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_renewaleligibility",
+      "label": "renewalEligibility()",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L231",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_requestapprovalrenewal",
+      "label": "requestApprovalRenewal()",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L254",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_rejectdispatchapproval",
+      "label": "rejectDispatchApproval()",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L288",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_withassessedrevision",
+      "label": "withAssessedRevision()",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L313",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_reconcileapprovalnotice",
+      "label": "reconcileApprovalNotice()",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L321",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_utils_dispatchapproval_dispatchapprovalevidenceorder",
+      "label": "dispatchApprovalEvidenceOrder",
+      "file_type": "code",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L325",
+      "_origin": "ast"
     },
     {
       "id": "frontend_src_utils_portfolio",
@@ -3232,6 +3579,32 @@
       "community": 2
     },
     {
+      "id": "frontend_tests_assessment_approval_test",
+      "label": "assessment-approval.test.js",
+      "file_type": "code",
+      "source_file": "frontend/tests/assessment-approval.test.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_tests_assessment_approval_test_open",
+      "label": "open()",
+      "file_type": "code",
+      "source_file": "frontend/tests/assessment-approval.test.js",
+      "source_location": "L12",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_tests_assessment_approval_test_settleassessment",
+      "label": "settleAssessment()",
+      "file_type": "code",
+      "source_file": "frontend/tests/assessment-approval.test.js",
+      "source_location": "L21",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "frontend_tests_decisions_ui_test",
       "label": "decisions-ui.test.jsx",
       "file_type": "code",
@@ -3315,6 +3688,41 @@
       "file_type": "code",
       "source_file": "frontend/tests/decisions.test.js",
       "source_location": "L64",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_tests_dispatchapproval_test",
+      "label": "dispatchApproval.test.js",
+      "file_type": "code",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_tests_dispatchapproval_test_civicfixture",
+      "label": "civicFixture()",
+      "file_type": "code",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L16",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_tests_dispatchapproval_test_openstore",
+      "label": "openStore()",
+      "file_type": "code",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L22",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_tests_dispatchapproval_test_legacyaudit",
+      "label": "legacyAudit()",
+      "file_type": "code",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L31",
       "_callable": true,
       "_origin": "ast"
     },
@@ -3721,6 +4129,46 @@
     }
   ],
   "links": [
+    {
+      "source": "changelog",
+      "target": "changelog_changelog",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "changelog_changelog",
+      "target": "changelog_pre_dispatch_approval_revalidation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "changelog_changelog",
+      "target": "changelog_slice_1_approval_snapshot_foundation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "changelog_changelog",
+      "target": "changelog_verification_so_far",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
     {
       "source": "frontend_e2e_access_spec",
       "target": "ref_playwright_test",
@@ -7307,11 +7755,44 @@
     },
     {
       "source": "frontend_src_data_baseline",
+      "target": "frontend_src_data_dispatchapprovals",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/baseline.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_baseline",
+      "target": "frontend_src_data_dispatchapprovals_makedispatchapprovalbaseline",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/baseline.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_baseline",
+      "target": "frontend_src_data_dispatchapprovals_validdispatchapprovalstate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/baseline.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_baseline",
       "target": "frontend_src_data_baseline_board_keys",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7321,7 +7802,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7331,7 +7812,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7341,7 +7822,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L79",
+      "source_location": "L81",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7351,7 +7832,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L81",
+      "source_location": "L83",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7361,7 +7842,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L83",
+      "source_location": "L85",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7371,7 +7852,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L85",
+      "source_location": "L87",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7381,7 +7862,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L90",
+      "source_location": "L92",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7391,7 +7872,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L102",
+      "source_location": "L104",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7401,7 +7882,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L175",
+      "source_location": "L186",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7411,7 +7892,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L177",
+      "source_location": "L188",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7421,7 +7902,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L178",
+      "source_location": "L189",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7431,7 +7912,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L188",
+      "source_location": "L199",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7442,7 +7923,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7453,7 +7934,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L91",
+      "source_location": "L93",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7464,7 +7945,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L91",
+      "source_location": "L93",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7475,7 +7956,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L96",
+      "source_location": "L98",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7486,7 +7967,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L103",
+      "source_location": "L105",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7497,7 +7978,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L104",
+      "source_location": "L106",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7508,7 +7989,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L104",
+      "source_location": "L106",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7519,7 +8000,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L107",
+      "source_location": "L109",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7530,7 +8011,130 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L112",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_dispatchapprovals",
+      "target": "frontend_src_data_people",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_dispatchapprovals",
+      "target": "frontend_src_data_people_freezetree",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_dispatchapprovals",
+      "target": "frontend_src_data_people_person",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_dispatchapprovals",
+      "target": "frontend_src_data_dispatchapprovals_civic_center_id",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_dispatchapprovals",
+      "target": "frontend_src_data_dispatchapprovals_baseline_approval_id",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_dispatchapprovals",
+      "target": "frontend_src_data_dispatchapprovals_baseline_snapshot_id",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_dispatchapprovals",
+      "target": "frontend_src_data_dispatchapprovals_evidence",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_dispatchapprovals",
+      "target": "frontend_src_data_dispatchapprovals_approvedsnapshot",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_dispatchapprovals",
+      "target": "frontend_src_data_dispatchapprovals_baselineapproval",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_dispatchapprovals",
+      "target": "frontend_src_data_dispatchapprovals_dispatch_approvals",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_dispatchapprovals",
+      "target": "frontend_src_data_dispatchapprovals_makedispatchapprovalbaseline",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L68",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_dispatchapprovals",
+      "target": "frontend_src_data_dispatchapprovals_validdispatchapprovalstate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/dispatchApprovals.js",
+      "source_location": "L73",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9442,7 +10046,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/assessment.js",
-      "source_location": "L122",
+      "source_location": "L131",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9452,7 +10056,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/assessment.js",
-      "source_location": "L170",
+      "source_location": "L180",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9519,7 +10123,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/assessment.js",
-      "source_location": "L140",
+      "source_location": "L149",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9530,7 +10134,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/assessment.js",
-      "source_location": "L152",
+      "source_location": "L162",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9541,7 +10145,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/assessment.js",
-      "source_location": "L161",
+      "source_location": "L171",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9552,7 +10156,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/assessment.js",
-      "source_location": "L174",
+      "source_location": "L184",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10512,17 +11116,29 @@
     },
     {
       "source": "frontend_src_services_evidence",
-      "target": "frontend_src_services_evidence_statuses",
-      "relation": "contains",
+      "target": "frontend_src_utils_dispatchapproval",
+      "relation": "imports_from",
+      "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L7",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "frontend_src_services_evidence",
-      "target": "frontend_src_services_evidence_extraction_failed",
+      "target": "frontend_src_utils_dispatchapproval_invalidatechangedapproval",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/services/evidence.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_services_evidence",
+      "target": "frontend_src_services_evidence_statuses",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
@@ -10532,7 +11148,7 @@
     },
     {
       "source": "frontend_src_services_evidence",
-      "target": "frontend_src_services_evidence_types",
+      "target": "frontend_src_services_evidence_extraction_failed",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
@@ -10542,11 +11158,21 @@
     },
     {
       "source": "frontend_src_services_evidence",
+      "target": "frontend_src_services_evidence_types",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/services/evidence.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_services_evidence",
       "target": "frontend_src_services_evidence_sha256_rounds",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10556,7 +11182,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10566,7 +11192,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L35",
+      "source_location": "L36",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10576,7 +11202,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L68",
+      "source_location": "L69",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10586,7 +11212,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L71",
+      "source_location": "L72",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10596,7 +11222,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L76",
+      "source_location": "L77",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10606,7 +11232,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L82",
+      "source_location": "L83",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10616,7 +11242,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L90",
+      "source_location": "L91",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10626,7 +11252,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L102",
+      "source_location": "L103",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10636,7 +11262,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L145",
+      "source_location": "L155",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10647,7 +11273,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L50",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10658,7 +11284,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L85",
+      "source_location": "L86",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10669,7 +11295,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L108",
+      "source_location": "L109",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10680,7 +11306,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L116",
+      "source_location": "L117",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10691,24 +11317,13 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L130",
+      "source_location": "L131",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "frontend_src_services_evidence_attachevidence",
       "target": "frontend_src_services_evidence_commanderror",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L148",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "frontend_src_services_evidence_attachevidence",
-      "target": "frontend_src_services_evidence_evidencecommand",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -10719,12 +11334,23 @@
     },
     {
       "source": "frontend_src_services_evidence_attachevidence",
+      "target": "frontend_src_services_evidence_evidencecommand",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/services/evidence.js",
+      "source_location": "L168",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_services_evidence_attachevidence",
       "target": "frontend_src_services_evidence_appendevent",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L167",
+      "source_location": "L177",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11314,6 +11940,642 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/utils/access.js",
       "source_location": "L99",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_data_dispatchapprovals",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_data_dispatchapprovals_civic_center_id",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_data_dispatchapprovals_dispatch_approvals",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_data_dispatchapprovals_makedispatchapprovalbaseline",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_data_dispatchapprovals_validdispatchapprovalstate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_data_people",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_data_people_person",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_data_register",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_data_register_board_at",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_data_register_model",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_readiness",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_readiness_derivereadiness",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_readiness_mandatory",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_evidence_order",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_evidence_fields",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_plan_fields",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_findcapturedassignment",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_isrecord",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_normalized",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_comparefield",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_comparecapturedapproval",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_captureapprovalsnapshot",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_createbaselinedispatchapprovalstate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_validateapprovalstate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L111",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_migrateciviccenterapproval",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L116",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_migratedispatchapprovalstates",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L136",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_approvalcomparisonorder",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L145",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_commanderror",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L150",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_makelifecycleevent",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L155",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_invalidatechangedapproval",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L181",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_stampassessedrevision",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L224",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_renewaleligibility",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L231",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_requestapprovalrenewal",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L254",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_rejectdispatchapproval",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L288",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_withassessedrevision",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L313",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_reconcileapprovalnotice",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L321",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_dispatchapprovalevidenceorder",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L325",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_comparefield",
+      "target": "frontend_src_utils_dispatchapproval_normalized",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_comparecapturedapproval",
+      "target": "frontend_src_utils_dispatchapproval_isrecord",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_comparecapturedapproval",
+      "target": "frontend_src_utils_dispatchapproval_comparefield",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_captureapprovalsnapshot",
+      "target": "frontend_src_utils_dispatchapproval_isrecord",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L78",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_captureapprovalsnapshot",
+      "target": "frontend_src_utils_dispatchapproval_normalized",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L81",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_migrateciviccenterapproval",
+      "target": "frontend_src_utils_dispatchapproval_isrecord",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L117",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_migrateciviccenterapproval",
+      "target": "frontend_src_utils_dispatchapproval_comparecapturedapproval",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L130",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_migrateciviccenterapproval",
+      "target": "frontend_src_utils_dispatchapproval_createbaselinedispatchapprovalstate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L132",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_migratedispatchapprovalstates",
+      "target": "frontend_src_utils_dispatchapproval_isrecord",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L137",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_migratedispatchapprovalstates",
+      "target": "frontend_src_utils_dispatchapproval_migrateciviccenterapproval",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L140",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_invalidatechangedapproval",
+      "target": "frontend_src_utils_dispatchapproval_isrecord",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L182",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_invalidatechangedapproval",
+      "target": "frontend_src_utils_dispatchapproval_commanderror",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L183",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_invalidatechangedapproval",
+      "target": "frontend_src_utils_dispatchapproval_findcapturedassignment",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L191",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_invalidatechangedapproval",
+      "target": "frontend_src_utils_dispatchapproval_comparecapturedapproval",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L193",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_invalidatechangedapproval",
+      "target": "frontend_src_utils_dispatchapproval_makelifecycleevent",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L205",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_requestapprovalrenewal",
+      "target": "frontend_src_utils_dispatchapproval_isrecord",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L257",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_requestapprovalrenewal",
+      "target": "frontend_src_utils_dispatchapproval_commanderror",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L257",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_requestapprovalrenewal",
+      "target": "frontend_src_utils_dispatchapproval_renewaleligibility",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L258",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_requestapprovalrenewal",
+      "target": "frontend_src_utils_dispatchapproval_captureapprovalsnapshot",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L264",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_requestapprovalrenewal",
+      "target": "frontend_src_utils_dispatchapproval_makelifecycleevent",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L275",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_rejectdispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_commanderror",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L295",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_rejectdispatchapproval",
+      "target": "frontend_src_utils_dispatchapproval_makelifecycleevent",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L300",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_reconcileapprovalnotice",
+      "target": "frontend_src_utils_dispatchapproval_invalidatechangedapproval",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L322",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13568,6 +14830,158 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_tests_assessment_approval_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/assessment-approval.test.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_assessment_approval_test",
+      "target": "frontend_src_data_baseline",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/assessment-approval.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_assessment_approval_test",
+      "target": "frontend_src_data_baseline_makebaseline",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/assessment-approval.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_assessment_approval_test",
+      "target": "frontend_src_data_people",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/assessment-approval.test.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_assessment_approval_test",
+      "target": "frontend_src_data_people_person",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/assessment-approval.test.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_assessment_approval_test",
+      "target": "frontend_src_services_assessment",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/assessment-approval.test.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_assessment_approval_test",
+      "target": "frontend_src_services_assessment_runassessment",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/assessment-approval.test.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_assessment_approval_test",
+      "target": "frontend_src_utils_access",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/assessment-approval.test.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_assessment_approval_test",
+      "target": "frontend_src_utils_access_continueas",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/assessment-approval.test.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_assessment_approval_test",
+      "target": "frontend_src_utils_storage",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/assessment-approval.test.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_assessment_approval_test",
+      "target": "frontend_src_utils_storage_createstore",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/assessment-approval.test.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_assessment_approval_test",
+      "target": "frontend_tests_assessment_approval_test_open",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/assessment-approval.test.js",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_assessment_approval_test",
+      "target": "frontend_tests_assessment_approval_test_settleassessment",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/assessment-approval.test.js",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_assessment_approval_test",
+      "target": "frontend_tests_assessment_approval_test_settleassessment",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/assessment-approval.test.js",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_tests_decisions_ui_test",
       "target": "ref_testing_library_jest_dom",
       "relation": "imports_from",
@@ -14248,6 +15662,322 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/tests/decisions.test.js",
       "source_location": "L151",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_data_dispatchapprovals",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_data_dispatchapprovals_dispatch_approvals",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_data_dispatchapprovals_makedispatchapprovalbaseline",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_data_dispatchapprovals_validdispatchapprovalstate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_data_baseline",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_data_baseline_makebaseline",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_utils_dispatchapproval",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_utils_dispatchapproval_comparecapturedapproval",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_utils_dispatchapproval_createbaselinedispatchapprovalstate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_utils_dispatchapproval_invalidatechangedapproval",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_utils_dispatchapproval_migrateciviccenterapproval",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_utils_dispatchapproval_requestapprovalrenewal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_utils_dispatchapproval_rejectdispatchapproval",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_utils_dispatchapproval_renewaleligibility",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_utils_dispatchapproval_captureapprovalsnapshot",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_utils_dispatchapproval_validateapprovalstate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_utils_access",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_utils_access_continueas",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_utils_storage",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_utils_storage_createstore",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_data_people",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_src_data_people_person",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_tests_dispatchapproval_test_civicfixture",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_tests_dispatchapproval_test_openstore",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_tests_dispatchapproval_test_legacyaudit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_tests_dispatchapproval_test_civicfixture",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_tests_dispatchapproval_test_openstore",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L186",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test",
+      "target": "frontend_tests_dispatchapproval_test_legacyaudit",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L220",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17114,7 +18844,29 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/data/baseline.js",
-      "source_location": "L33",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_baseline_assemble",
+      "target": "frontend_src_data_dispatchapprovals_makedispatchapprovalbaseline",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/baseline.js",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_data_baseline_validateboard",
+      "target": "frontend_src_data_dispatchapprovals_validdispatchapprovalstate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/data/baseline.js",
+      "source_location": "L138",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17367,7 +19119,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/assessment.js",
-      "source_location": "L126",
+      "source_location": "L135",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17378,7 +19130,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/assessment.js",
-      "source_location": "L130",
+      "source_location": "L139",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17389,7 +19141,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/assessment.js",
-      "source_location": "L130",
+      "source_location": "L139",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17400,7 +19152,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/assessment.js",
-      "source_location": "L133",
+      "source_location": "L142",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17411,7 +19163,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/assessment.js",
-      "source_location": "L172",
+      "source_location": "L182",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17422,7 +19174,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/assessment.js",
-      "source_location": "L172",
+      "source_location": "L182",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17433,7 +19185,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/assessment.js",
-      "source_location": "L172",
+      "source_location": "L182",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17631,7 +19383,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L86",
+      "source_location": "L87",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17642,7 +19394,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L113",
+      "source_location": "L114",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17653,7 +19405,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L123",
+      "source_location": "L124",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17664,7 +19416,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/evidence.js",
-      "source_location": "L129",
+      "source_location": "L130",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_services_evidence_saveevidence",
+      "target": "frontend_src_utils_dispatchapproval_invalidatechangedapproval",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/services/evidence.js",
+      "source_location": "L136",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17731,6 +19494,83 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/services/sources.js",
       "source_location": "L74",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_createbaselinedispatchapprovalstate",
+      "target": "frontend_src_data_dispatchapprovals_makedispatchapprovalbaseline",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L107",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_validateapprovalstate",
+      "target": "frontend_src_data_dispatchapprovals_validdispatchapprovalstate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L112",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_invalidatechangedapproval",
+      "target": "frontend_src_data_dispatchapprovals_validdispatchapprovalstate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L188",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_stampassessedrevision",
+      "target": "frontend_src_data_dispatchapprovals_validdispatchapprovalstate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L225",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_renewaleligibility",
+      "target": "frontend_src_data_dispatchapprovals_validdispatchapprovalstate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L238",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_rejectdispatchapproval",
+      "target": "frontend_src_data_dispatchapprovals_validdispatchapprovalstate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L296",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_utils_dispatchapproval_withassessedrevision",
+      "target": "frontend_src_data_dispatchapprovals_validdispatchapprovalstate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/utils/dispatchApproval.js",
+      "source_location": "L315",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17819,6 +19659,39 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/tests/access.test.js",
       "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_assessment_approval_test_open",
+      "target": "frontend_src_utils_storage_createstore",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/assessment-approval.test.js",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_assessment_approval_test_open",
+      "target": "frontend_src_utils_access_continueas",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/assessment-approval.test.js",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_assessment_approval_test_settleassessment",
+      "target": "frontend_src_services_assessment_runassessment",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/assessment-approval.test.js",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17940,6 +19813,39 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/tests/decisions.test.js",
       "source_location": "L68",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test_civicfixture",
+      "target": "frontend_src_data_baseline_makebaseline",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test_openstore",
+      "target": "frontend_src_utils_storage_createstore",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_tests_dispatchapproval_test_openstore",
+      "target": "frontend_src_utils_access_continueas",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/tests/dispatchApproval.test.js",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19061,10 +20967,10 @@
     }
   ],
   "metadata": {
-    "built_at": "2026-11-25T15:50:38.739480+00:00",
+    "built_at": "2026-11-30T05:13:08.285986+00:00",
     "version": "graph_update-v1",
-    "codebase_root": "/var/lib/sel-nexus/artifacts-v2/T13digiai0000330925112613283762/developer",
+    "codebase_root": "/var/lib/sel-nexus/artifacts-v2/T61digiai0000000927112608215965/developer",
     "force": true,
-    "files_scanned": 50
+    "files_scanned": 55
   }
 }
