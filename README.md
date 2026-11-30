@@ -21,9 +21,9 @@ Open the local URL printed by Vite. Choose **Continue** on a West Metro team row
 3. **Priya Raman:** Open Portside → Approval. Review the supplier/date change and approve it with a rationale of at least 12 characters. Inspect the local ECO workflow and expandable Audit record.
 4. **Andre Cole:** Confirm Civic Center dispatch under the existing authorization for Luis Ortega’s crew of four on 16 May at 07:00. Compare the blocked Portside dispatch and existing Harbor Point hold.
 
-## Pre-dispatch approval revalidation (in progress)
+## Pre-dispatch approval revalidation
 
-This brownfield enhancement is being implemented in slices. The completed foundation seeds Civic Center authorization `dap_1847_01` with immutable mandatory-evidence and crew-plan values, adds ordered captured-value comparison, and validates the optional lifecycle state. Invalidation commands, Priya's renewal/rejection workflow, review projections, fail-closed dispatch confirmation, and the E2E revalidation journey are not yet complete. See the run's `PLAN.md` and `CHANGELOG.md` for scope and current verification.
+Civic Center's explicit approval `dap_1847_01` is bound to a frozen mandatory-evidence and crew-plan snapshot. A material change invalidates authority permanently, even if the captured values are later restored. Priya can renew after the current evidence and assessment gates pass, or reject with a rationale. Andre's final dispatch confirmation rechecks authorization and records its consumption; other sites retain their existing rules. This remains an offline/browser-local workshop flow with no backend, database, universal approval requirement, or expiry. See `CHANGELOG.md` for verified outcomes and scope.
 5. **Samira Qureshi:** In Service health select **Service interruption**. On Harbor Point → Prediction, run assessment, then Retry twice. The first retry retains the timestamp; the second recovers assessment without recovering DDL. Restore the baseline from Service health or the account menu; cancel is safe, confirmation discards board edits and leaves Samira signed in.
 
 ## Verify and package

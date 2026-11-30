@@ -37,6 +37,11 @@ try {
     await page.getByRole('tabpanel').getByRole('heading', {name: 'Readiness probability'}).waitFor();
     await page.evaluate(() => window.scrollTo(0, 0));
     await capture(page, `${label}-prediction`);
+    await page.getByRole('link', {name: 'Back to Portfolio'}).click();
+    await page.getByRole('link', {name: 'Civic Center dispatch'}).click();
+    await page.getByRole('tab', {name: 'Approval'}).click();
+    await page.getByRole('region', {name: 'Dispatch approval'}).waitFor();
+    await capture(page, `${label}-approval-review`);
     await page.close();
   }
 } finally {

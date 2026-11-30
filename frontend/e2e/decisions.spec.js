@@ -1,5 +1,6 @@
 /** Exercise visible decisions, persona handoffs, field confirmation and site history. */
 import {expect, test} from '@playwright/test';
+import {randomFillSync} from 'node:crypto';
 
 const pageErrors = new WeakMap();
 test.beforeEach(async ({page}) => {
@@ -24,7 +25,7 @@ async function enter(page, name) {
 async function handoff(page, from, to) {
   await page.getByRole('button', {name: from, exact: true}).click();
   await page.getByRole('button', {name: 'Switch user'}).click();
-  await page.getByRole('button', {name: to, exact: true}).click();
+  await page.getByRole('button', {name: new RegExp(`^${to.split(' ')[0]}`)}).click();
   await expect(page.getByRole('heading', {name: 'West Metro Cluster 4'})).toBeVisible();
 }
 
@@ -48,6 +49,133 @@ async function fromWorkspace(page, id, tab) {
 }
 
 const ACTION = 'Blockers and action';
+
+/** Revalidation journey: material change, restored values, reassessment, renewal and dispatch. */
+test('Civic Center approval remains invalid after evidence is restored until Priya renews, then Andre consumes it', async ({page}) => {
+  await installCrypto(page);
+  await enter(page, 'Elena Voss');
+  await fromPortfolio(page, 'Civic Center', 'NRO-W-1847', 'Evidence');
+  await expect(page.getByRole('tab', {name: 'Evidence', exact: true})).toHaveAttribute('aria-selected', 'true');
+  const matrix = page.getByRole('table', {name: 'Evidence matrix'});
+  const power = matrix.getByRole('row').filter({has: page.getByRole('rowheader', {name: /Power/})});
+  await power.getByRole('button', {name: 'Update Power'}).click();
+  let editor = page.getByRole('dialog', {name: 'Update Power evidence'});
+  await editor.getByLabel('Status').selectOption('Not Ready');
+  await editor.getByLabel('Evidence date and time').fill('2026-05-12T09:40');
+  await editor.getByRole('button', {name: 'Save evidence'}).click();
+  await expect(power.getByRole('cell', {name: 'Not Ready', exact: true})).toBeVisible();
+
+  await power.getByRole('button', {name: 'Update Power'}).click();
+  editor = page.getByRole('dialog', {name: 'Update Power evidence'});
+  await editor.getByLabel('Status').selectOption('Ready');
+  await editor.getByLabel('Evidence date and time').fill('2026-05-10T10:10');
+  await editor.getByRole('button', {name: 'Save evidence'}).click();
+  await expect(power.getByRole('cell', {name: 'Ready', exact: true})).toBeVisible();
+
+  await page.getByRole('tab', {name: 'Prediction', exact: true}).click();
+  const prediction = page.getByRole('region', {name: 'Assessment prediction'});
+  await prediction.getByRole('button', {name: 'Run assessment'}).click();
+  await expect(prediction.getByText('Assessment complete. Probability 92%.', {exact: true})).toBeVisible();
+
+  await handoff(page, 'Elena Voss Site Coordinator', 'Priya Raman Program Manager');
+  await fromPortfolio(page, 'Civic Center', 'NRO-W-1847', 'Approval');
+  const review = page.getByRole('region', {name: 'Dispatch approval'});
+  await expect(review.getByRole('heading', {name: 'Needs review'})).toBeVisible();
+  await expect(review.getByText('Values restored. A new approval is still required.')).toBeVisible();
+  await expect(review.getByText(/A successful assessment of the current approval revision is required/)).toHaveCount(0);
+  await review.getByRole('textbox', {name: 'Decision rationale'}).fill('Power evidence restored and reassessed for this dispatch.');
+  await review.getByRole('button', {name: 'Approve dispatch again'}).click();
+  await expect(review.getByRole('heading', {name: 'Valid'})).toBeVisible();
+
+  await handoff(page, 'Priya Raman Program Manager', 'Andre Cole · Field Dispatcher');
+  await fromPortfolio(page, 'Civic Center', 'NRO-W-1847', ACTION);
+  const field = page.getByRole('region', {name: 'Field execution'});
+  const dispatch = field.getByRole('button', {name: 'Dispatch crew'});
+  await expect(dispatch).toBeEnabled();
+  await dispatch.click();
+  const dialog = page.getByRole('dialog', {name: 'Confirm dispatch crew'});
+  await expect(dialog).toContainText(/Dispatch Luis Ortega.s crew of 4 to Civic Center/);
+  await dialog.getByRole('button', {name: 'Confirm', exact: true}).click();
+  await expect(page.getByText('Crew status: Dispatched', {exact: true})).toBeVisible();
+  await expect(field.getByText('Dispatch authorization consumed.')).toBeVisible();
+  await expect(field.getByText(/Consumed approval: dap_1847_02/)).toBeVisible();
+  await expect(page.getByRole('tab', {name: /^Audit/})).toHaveText(/Audit \(10\)/);
+});
+
+test('Priya rejects Civic Center approval with invalid Power evidence and dispatch stays blocked', async ({page}) => {
+  await installCrypto(page);
+  await enter(page, 'Elena Voss');
+  await fromPortfolio(page, 'Civic Center', 'NRO-W-1847', 'Evidence');
+  const matrix = page.getByRole('table', {name: 'Evidence matrix'});
+  const power = matrix.getByRole('row').filter({has: page.getByRole('rowheader', {name: /Power/})});
+  await power.getByRole('button', {name: 'Update Power'}).click();
+  const editor = page.getByRole('dialog', {name: 'Update Power evidence'});
+  await editor.getByLabel('Status').selectOption('Not Ready');
+  await editor.getByLabel('Evidence date and time').fill('2026-05-12T09:40');
+  await editor.getByRole('button', {name: 'Save evidence'}).click();
+  await expect(power.getByRole('cell', {name: 'Not Ready', exact: true})).toBeVisible();
+
+  await handoff(page, 'Elena Voss Site Coordinator', 'Priya Raman Program Manager');
+  await fromPortfolio(page, 'Civic Center', 'NRO-W-1847', 'Approval');
+  const review = page.getByRole('region', {name: 'Dispatch approval'});
+  await expect(review.getByRole('heading', {name: 'Needs review'})).toBeVisible();
+  await expect(review.getByRole('cell', {name: 'Not Ready', exact: true})).toBeVisible();
+  await expect(review.getByText('Power must be Ready and Current.', {exact: true})).toBeVisible();
+  await expect(review.getByRole('button', {name: 'Approve dispatch again'})).toBeDisabled();
+  await expect(review.getByRole('button', {name: 'Reject dispatch approval'})).toBeDisabled();
+
+  const notifications = page.getByRole('button', {name: /^Notifications, \d+ unread$/});
+  await notifications.click();
+  const noticePanel = page.getByRole('region', {name: 'Notifications'});
+  const notice = noticePanel.getByRole('link', {name: /Civic Center dispatch approval needs review · Priya Raman/});
+  await expect(notice).toBeVisible();
+  await expect(notice).toContainText('Unread');
+  await notifications.click();
+
+  const rationale = 'Power remains Not Ready; do not release the crew.';
+  await review.getByRole('textbox', {name: 'Decision rationale'}).fill(rationale);
+  const reject = review.getByRole('button', {name: 'Reject dispatch approval'});
+  await expect(reject).toBeEnabled();
+  await reject.click();
+  await expect(review.getByRole('heading', {name: 'Rejected'})).toBeVisible();
+  await expect(review.getByRole('cell', {name: 'Not Ready', exact: true})).toBeVisible();
+  await expect(review.getByRole('button', {name: 'Approve dispatch again'})).toBeDisabled();
+  await expect(review.getByRole('button', {name: 'Reject dispatch approval'})).toBeDisabled();
+
+  await notifications.click();
+  const retainedNotice = page.getByRole('region', {name: 'Notifications'})
+    .getByRole('link', {name: /Civic Center dispatch approval needs review · Priya Raman/});
+  await expect(retainedNotice).toBeVisible();
+  await expect(retainedNotice.getByText('Unread', {exact: true})).toHaveCount(0);
+  await notifications.click();
+
+  await page.getByRole('tab', {name: /^Audit/}).click();
+  const audit = page.getByRole('region', {name: 'Audit'});
+  const rejectionEvent = audit.locator('ol > li').filter({hasText: 'Dispatch approval rejected'});
+  await expect(rejectionEvent).toHaveCount(1);
+  await rejectionEvent.locator('summary').click();
+  await expect(rejectionEvent).toContainText(`Rationale: ${rationale}`);
+
+  await handoff(page, 'Priya Raman Program Manager', 'Andre Cole · Field Dispatcher');
+  await fromPortfolio(page, 'Civic Center', 'NRO-W-1847', ACTION);
+  const field = page.getByRole('region', {name: 'Field execution'});
+  const dispatch = field.getByRole('button', {name: 'Dispatch crew'});
+  await expect(field).toContainText('Crew status: Approved, not yet dispatched');
+  await expect(dispatch).toBeDisabled();
+});
+
+/** Keep Playwright's secure-origin storage crypto available in the Chromium shell. */
+async function installCrypto(page) {
+  const fill = randomFillSync.toString();
+  await page.addInitScript(({fillSource}) => {
+    if (globalThis.crypto?.getRandomValues) return;
+    const fillBytes = Function(`return (${fillSource})`)();
+    Object.defineProperty(globalThis, 'crypto', {configurable: true, value: {
+      getRandomValues: array => fillBytes(array),
+      randomUUID: () => 'test-e2e-command-0000-000000000000',
+    }});
+  }, {fillSource: fill});
+}
 
 test('Priya approves only the Portside supplier and date; Andre inherits the plan, not dispatch authority', async ({page}) => {
   await enter(page, 'Priya Raman');
@@ -99,6 +227,7 @@ test('Jordan intentionally records a denial without a rationale or any supplier 
 });
 
 test('Andre sees held and unconfirmed crews and dispatches Civic Center only after confirming', async ({page}) => {
+  await installCrypto(page);
   await enter(page, 'Andre Cole');
   const field = page.getByRole('region', {name: 'Field execution'});
   await fromPortfolio(page, 'Harbor Point', 'NRO-W-1842', ACTION);
@@ -159,11 +288,13 @@ test('Andre sees held and unconfirmed crews and dispatches Civic Center only aft
   const dispatched = civicAudit.locator('ol > li > details > summary').filter({hasText: /^Dispatched ·/});
   await expect(dispatched).toHaveCount(1);
   await dispatched.click();
-  await expect(page.getByText('snap_1847_0511', {exact: true}).filter({visible: true})).toBeVisible();
-  await expect(page.getByText('Working evidence revision at execution')).toBeVisible();
+  const event = civicAudit.locator('ol > li').filter({hasText: 'Consumed approval ID'});
+  await expect(event).toContainText('snap_1847_1540');
+  await expect(event).toContainText('Working evidence revision at execution');
 });
 
 test('Andre confirms an eligible Civic Center hold without changing the crew, shift or plan', async ({page}) => {
+  await installCrypto(page);
   await enter(page, 'Andre Cole');
   await fromPortfolio(page, 'Civic Center', 'NRO-W-1847', ACTION);
   const field = page.getByRole('region', {name: 'Field execution'});

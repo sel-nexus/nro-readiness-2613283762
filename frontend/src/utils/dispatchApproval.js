@@ -237,15 +237,16 @@ export function renewalEligibility(board, siteId, actorId, rationale) {
   const cleanRationale = typeof rationale === 'string' ? rationale.trim() : '';
   if (actorId !== PERSON.priya) failures.push('Only Priya Raman may renew a dispatch approval.');
   if (!site || !validDispatchApprovalState(state) || !approval || approval.state !== 'Needs review') failures.push('A current invalidated approval is required.');
-  if (cleanRationale.length < 12) failures.push('Enter a rationale of at least 12 characters.');
+  if ([...cleanRationale].length < 12) failures.push('Enter a rationale of at least 12 Unicode code points.');
   if (!site || !state || !approval) return failures;
   for (const rowName of MANDATORY) {
     const row = site.rows?.[rowName];
     if (row?.status !== 'Ready' || row?.quality !== 'Current') failures.push(`${rowName} must be Ready and Current.`);
   }
   if (state.assessedRevision !== state.guardRevision || site.assessment?.guardRevision !== state.guardRevision) failures.push('A successful assessment of the current approval revision is required.');
-  if ((site.assessment?.confidence ?? 0) < 60) failures.push('Confidence must be at least 60%.');
-  if (board.faults.assessmentDown || board.faults.scenarioAssessmentDown) failures.push('Assessment service is unavailable.');
+  if (!Number.isFinite(site.assessment?.confidence) || site.assessment.confidence < 60) failures.push('Confidence must be at least 60%.');
+  if (board.faults?.assessmentDown || board.faults?.scenarioAssessmentDown) failures.push('Assessment service is unavailable.');
+  if (site.proposal?.state === 'Pending approval') failures.push('Resolve the consequential plan proposal before renewing the dispatch approval.');
   if (site.holdActive) failures.push('An independent site hold remains active.');
   if (site.lifecycle !== 'open' || site.disposition === 'Dispatched' || site.disposition === 'On air') failures.push('The site is not eligible for renewal.');
   return failures;
@@ -257,7 +258,11 @@ export function requestApprovalRenewal(store, input = {}) {
   const actorId = board?.session?.userId;
   if (!isRecord(input) || typeof input.siteId !== 'string' || typeof input.commandId !== 'string') return commandError('BAD_INPUT', 'Invalid renewal request.');
   const failures = renewalEligibility(board, input.siteId, actorId, input.rationale);
-  if (failures.length) return commandError(actorId === PERSON.priya ? 'BLOCKED' : 'FORBIDDEN', failures.join(' '));
+  if (failures.length) {
+    const code = actorId !== PERSON.priya ? 'FORBIDDEN'
+      : typeof input.rationale !== 'string' || [...input.rationale.trim()].length < 12 ? 'BAD_INPUT' : 'BLOCKED';
+    return commandError(code, failures.join(' '));
+  }
   const site = board.sites[input.siteId];
   const state = site.dispatchApprovalState;
   const prior = state.approvals.find(item => item.id === state.activeApprovalId);
@@ -265,7 +270,7 @@ export function requestApprovalRenewal(store, input = {}) {
   const snapshot = captureApprovalSnapshot(site, assignment);
   if (!snapshot) return commandError('BLOCKED', 'The current plan could not be captured.');
   const successorId = `dap_${site.id.slice(-4)}_${String(state.approvals.length + 1).padStart(2, '0')}`;
-  const successor = {id: successorId, predecessorId: prior.id, state: 'Valid', scope: 'dispatch',
+  const successor = {id: successorId, assignmentId: assignment.id, predecessorId: prior.id, state: 'Valid', scope: 'dispatch',
     approverId: actorId, approvedAt: BOARD_AT, rationale: input.rationale.trim(), guardRevision: state.guardRevision,
     approvedSnapshotId: `${successorId}_snapshot`, assessmentSnapshotId: site.assessment.snapshotId,
     assessmentCorrelationId: site.assessment.correlationId, assessmentModel: site.assessment.model,
@@ -333,7 +338,8 @@ export function selectApprovalReview(board, siteId) {
   if (!site || !validDispatchApprovalState(state) || !approval) return null;
   const assignment = findCapturedAssignment(board, siteId, approval);
   const comparison = compareCapturedApproval(approval, site, assignment);
-  return {siteId, approvalId: approval.id, status: approval.state, approverId: approval.approverId,
+  return {siteId, approvalId: approval.id, status: approval.state, consumedAt: approval.consumedAt ?? null,
+    predecessorId: approval.predecessorId ?? null, approverId: approval.approverId,
     approvedAt: approval.approvedAt, reviewOwnerId: PERSON.priya, approvedPlan: approval.snapshot.plan,
     changedFields: approval.invalidation?.changedFields ?? comparison.changedFields,
     comparison, restored: approval.state === 'Needs review' && comparison.valid && comparison.changedFields.length === 0};

@@ -172,6 +172,124 @@ describe('dispatch approval invalidation', () => {
 });
 
 describe('approval renewal and rejection', () => {
+  /** Build Civic Center review state with a successful assessment at the current revision. */
+  function eligibleRenewalBoard() {
+    const {board} = civicFixture();
+    const site = structuredClone(board.sites[CIVIC]);
+    const state = {...site.dispatchApprovalState, guardRevision: 1, assessedRevision: 1, reviewStatus: 'Needs review',
+      approvals: site.dispatchApprovalState.approvals.map(item => ({...item, state: 'Needs review', guardRevision: 1}))};
+    site.dispatchApprovalState = state;
+    site.assessment = {...site.assessment, guardRevision: 1, confidence: 60};
+    return {...board, sites: {...board.sites, [CIVIC]: site}};
+  }
+
+  it('counts trimmed rationale in Unicode code points, including astral symbols at the 11/12 boundary', () => {
+    const board = eligibleRenewalBoard();
+    expect(renewalEligibility(board, CIVIC, PERSON.priya, ` ${'😀'.repeat(11)} `))
+      .toContain('Enter a rationale of at least 12 Unicode code points.');
+    expect(renewalEligibility(board, CIVIC, PERSON.priya, ` ${'😀'.repeat(12)} `)).toEqual([]);
+  });
+
+  it.each([undefined, null, 42, '     ', 'short'])('rejects missing or invalid rationale %s', rationale => {
+    const board = eligibleRenewalBoard();
+    expect(renewalEligibility(board, CIVIC, PERSON.priya, rationale))
+      .toContain('Enter a rationale of at least 12 Unicode code points.');
+  });
+
+  const evidenceGateCases = ['Permit', 'Power', 'Transmission', 'Material'].flatMap(rowName => [
+    [`missing ${rowName} row`, board => { delete board.sites[CIVIC].rows[rowName]; }, `${rowName} must be Ready and Current.`],
+    [`${rowName} not ready`, board => { board.sites[CIVIC].rows[rowName].status = 'Not Ready'; }, `${rowName} must be Ready and Current.`],
+    [`${rowName} not current`, board => { board.sites[CIVIC].rows[rowName].quality = 'Stale'; }, `${rowName} must be Ready and Current.`],
+  ]);
+
+  it.each([
+    ...evidenceGateCases,
+    ['confidence below threshold', board => { board.sites[CIVIC].assessment.confidence = 59; }, 'Confidence must be at least 60%.'],
+    ['assessment outage', board => { board.faults.assessmentDown = true; }, 'Assessment service is unavailable.'],
+    ['scenario assessment outage', board => { board.faults.scenarioAssessmentDown = true; }, 'Assessment service is unavailable.'],
+    ['independent hold', board => { board.sites[CIVIC].holdActive = true; }, 'An independent site hold remains active.'],
+    ['unresolved consequential proposal', board => {
+      board.sites[CIVIC].proposal = {...board.sites[CIVIC].proposal, state: 'Pending approval'};
+    }, 'Resolve the consequential plan proposal before renewing the dispatch approval.'],
+    ['closed lifecycle', board => { board.sites[CIVIC].lifecycle = 'dispatched'; }, 'The site is not eligible for renewal.'],
+    ['dispatched disposition', board => { board.sites[CIVIC].disposition = 'Dispatched'; }, 'The site is not eligible for renewal.'],
+    ['on-air disposition', board => { board.sites[CIVIC].disposition = 'On air'; }, 'The site is not eligible for renewal.'],
+    ['approval no longer under review', board => {
+      board.sites[CIVIC].dispatchApprovalState.approvals[0].state = 'Valid';
+    }, 'A current invalidated approval is required.'],
+    ['consumed approval state', board => {
+      board.sites[CIVIC].dispatchApprovalState.approvals[0].state = 'Consumed';
+    }, 'A current invalidated approval is required.'],
+    ['stale assessment revision', board => { board.sites[CIVIC].assessment.guardRevision = 0; },
+      'A successful assessment of the current approval revision is required.'],
+  ])('blocks renewal for %s without changing board state', (_case, change, reason) => {
+    const board = eligibleRenewalBoard();
+    change(board);
+    const before = structuredClone(board);
+    expect(renewalEligibility(board, CIVIC, PERSON.priya, 'Current evidence verified.')).toContain(reason);
+    expect(board).toEqual(before);
+  });
+
+  it('rejects malformed, missing, or invalid lifecycle state without mutation', () => {
+    const board = eligibleRenewalBoard();
+    const malformed = structuredClone(board);
+    malformed.sites[CIVIC].dispatchApprovalState.activeApprovalId = 'missing-approval';
+    const before = structuredClone(malformed);
+    expect(renewalEligibility(malformed, CIVIC, PERSON.priya, 'Current evidence verified.'))
+      .toContain('A current invalidated approval is required.');
+    expect(malformed).toEqual(before);
+    expect(renewalEligibility({...board, sites: {...board.sites, [CIVIC]: {...board.sites[CIVIC], dispatchApprovalState: undefined}}},
+      CIVIC, PERSON.priya, 'Current evidence verified.')).toContain('A current invalidated approval is required.');
+  });
+
+  it('accepts confidence exactly at 60 percent with current evidence and revision', () => {
+    expect(renewalEligibility(eligibleRenewalBoard(), CIVIC, PERSON.priya, 'Current evidence verified.')).toEqual([]);
+  });
+
+  it.each([
+    ['bad rationale', site => site, faults => faults, '😀'.repeat(11), 'BAD_INPUT'],
+    ['unresolved consequential proposal', site => ({...site,
+      proposal: {...site.proposal, state: 'Pending approval'}}), faults => faults, 'Current evidence verified.', 'BLOCKED'],
+    ['not-ready evidence', site => ({...site, rows: {...site.rows, Permit: {...site.rows.Permit, status: 'Not Ready'}}}),
+      faults => faults, 'Current evidence verified.', 'BLOCKED'],
+    ['stale evidence', site => ({...site, rows: {...site.rows, Permit: {...site.rows.Permit, quality: 'Stale'}}}),
+      faults => faults, 'Current evidence verified.', 'BLOCKED'],
+    ['low confidence', site => ({...site, assessment: {...site.assessment, confidence: 59}}),
+      faults => faults, 'Current evidence verified.', 'BLOCKED'],
+    ['assessment outage', site => site, faults => ({...faults, assessmentDown: true}), 'Current evidence verified.', 'BLOCKED'],
+    ['independent hold', site => ({...site, holdActive: true}), faults => faults, 'Current evidence verified.', 'BLOCKED'],
+    ['closed lifecycle', site => ({...site, lifecycle: 'dispatched'}), faults => faults, 'Current evidence verified.', 'BLOCKED'],
+    ['stale assessment revision', site => ({...site, assessment: {...site.assessment, guardRevision: 0}}),
+      faults => faults, 'Current evidence verified.', 'BLOCKED'],
+  ])('rejects %s at the command boundary without modifying persisted state', (_case, updateSite, updateFaults, rationale, code) => {
+    const store = openStore(PERSON.priya);
+    const board = store.getSnapshot();
+    const site = board.sites[CIVIC];
+    const needsReview = {...site, dispatchApprovalState: {...site.dispatchApprovalState, guardRevision: 1,
+      assessedRevision: 1, reviewStatus: 'Needs review',
+      approvals: site.dispatchApprovalState.approvals.map(item => ({...item, state: 'Needs review', guardRevision: 1}))},
+      assessment: {...site.assessment, guardRevision: 1, confidence: 60}, rev: site.rev + 1};
+    expect(store.commit({commandId: `prepare-${code}`, siteId: CIVIC, expectedSiteRev: site.rev},
+      () => ({writes: {sites: {...board.sites, [CIVIC]: needsReview}}})).ok).toBe(true);
+    const prepared = store.getSnapshot();
+    const preparedSite = prepared.sites[CIVIC];
+    expect(store.commit({commandId: `prepare-gate-${code}`, siteId: CIVIC, expectedSiteRev: preparedSite.rev},
+      () => ({writes: {sites: {...prepared.sites, [CIVIC]: {...updateSite(preparedSite), rev: preparedSite.rev + 1}},
+        faults: updateFaults(prepared.faults)}})).ok).toBe(true);
+    const before = structuredClone(store.getSnapshot());
+    const result = requestApprovalRenewal(store, {siteId: CIVIC, commandId: `renew-denied-${code}`, rationale});
+    expect(result).toMatchObject({ok: false, error: {code}});
+    expect(store.getSnapshot()).toEqual(before);
+  });
+
+  it('rejects a non-Priya renewal without modifying persisted state', () => {
+    const store = openStore(PERSON.elena);
+    const before = structuredClone(store.getSnapshot());
+    const result = requestApprovalRenewal(store, {siteId: CIVIC, commandId: 'renew-role-denied', rationale: 'Current evidence verified.'});
+    expect(result).toMatchObject({ok: false, error: {code: 'FORBIDDEN'}});
+    expect(store.getSnapshot()).toEqual(before);
+  });
+
   it('requires all current eligibility gates and prevents non-Priya approval decisions', () => {
     const {board} = civicFixture();
     const site = board.sites[CIVIC];
@@ -179,13 +297,76 @@ describe('approval renewal and rejection', () => {
       reviewStatus: 'Needs review', approvals: site.dispatchApprovalState.approvals.map(item => ({...item, state: 'Needs review'}))}};
     const changedBoard = {...board, sites: {...board.sites, [CIVIC]: needsReview}};
     const failures = renewalEligibility(changedBoard, CIVIC, PERSON.priya, '       ');
-    expect(failures).toContain('Enter a rationale of at least 12 characters.');
+    expect(failures).toContain('Enter a rationale of at least 12 Unicode code points.');
     expect(failures).toContain('A successful assessment of the current approval revision is required.');
     expect(renewalEligibility(changedBoard, CIVIC, PERSON.elena, 'Valid evidence restored today.'))
       .toContain('Only Priya Raman may renew a dispatch approval.');
     const operatorStore = openStore(PERSON.elena);
     expect(requestApprovalRenewal(operatorStore, {siteId: CIVIC, commandId: 'renew-denied', rationale: 'Valid evidence restored today.'}).error.code)
       .toBe('FORBIDDEN');
+  });
+
+  /** Prepare a real persisted invalidation before exercising the rejection command. */
+  function invalidatedApprovalStore(userId = PERSON.priya) {
+    const store = openStore(userId);
+    const board = store.getSnapshot();
+    const site = board.sites[CIVIC];
+    const changedSite = {...site, rows: {...site.rows, Power: {...site.rows.Power, status: 'Not Ready'}}, rev: site.rev + 1};
+    expect(store.commit({commandId: 'prepare-rejection-evidence', siteId: CIVIC, expectedSiteRev: site.rev},
+      () => ({writes: {sites: {...board.sites, [CIVIC]: changedSite}}})).ok).toBe(true);
+
+    const changedBoard = store.getSnapshot();
+    const changed = invalidateChangedApproval(changedBoard, CIVIC, PERSON.elena);
+    expect(changed.ok).toBe(true);
+    const changedCurrentSite = changedBoard.sites[CIVIC];
+    expect(store.commit({commandId: 'prepare-rejection-invalidated', siteId: CIVIC,
+      expectedSiteRev: changedCurrentSite.rev, expectedGeneration: changedBoard.audit.generation,
+      expectedSessionToken: changedBoard.session.token, expectedSessionEpoch: store.getSessionEpoch()},
+    () => ({writes: changed.data.writes})).ok).toBe(true);
+    return store;
+  }
+
+  it('denies a non-Priya rejection without changing persisted state, audit, or notices', () => {
+    const store = invalidatedApprovalStore(PERSON.elena);
+    const before = structuredClone(store.getSnapshot());
+    const result = rejectDispatchApproval(store, {siteId: CIVIC, commandId: 'reject-role-denied',
+      rationale: 'Do not release this crew yet.'});
+    expect(result).toMatchObject({ok: false, error: {code: 'FORBIDDEN'}});
+    const after = store.getSnapshot();
+    expect(after).toEqual(before);
+    expect(after.sites[CIVIC]).toEqual(before.sites[CIVIC]);
+    expect(after.audit).toEqual(before.audit);
+    expect(after.program.notices).toEqual(before.program.notices);
+  });
+
+  it.each([
+    ['missing', undefined],
+    ['null', null],
+    ['non-string', 42],
+    ['blank', '     '],
+    ['11 Unicode code points', '😀'.repeat(11)],
+  ])('denies rejection with a %s rationale without changing persisted state, audit, or notices', (_case, rationale) => {
+    const store = invalidatedApprovalStore();
+    const before = structuredClone(store.getSnapshot());
+    const result = rejectDispatchApproval(store, {siteId: CIVIC, commandId: `reject-rationale-denied-${_case}`, rationale});
+    expect(result).toMatchObject({ok: false, error: {code: 'BAD_INPUT'}});
+    const after = store.getSnapshot();
+    expect(after).toEqual(before);
+    expect(after.sites[CIVIC]).toEqual(before.sites[CIVIC]);
+    expect(after.audit).toEqual(before.audit);
+    expect(after.program.notices).toEqual(before.program.notices);
+  });
+
+  it('blocks rejection for a current valid approval without changing persisted state, audit, or notices', () => {
+    const store = openStore(PERSON.priya);
+    const before = structuredClone(store.getSnapshot());
+    const result = rejectDispatchApproval(store, {siteId: CIVIC, commandId: 'reject-not-invalidated',
+      rationale: 'Do not release this crew yet.'});
+    expect(result).toMatchObject({ok: false, error: {code: 'BLOCKED'}});
+    const after = store.getSnapshot();
+    expect(after).toEqual(before);
+    expect(after.audit).toEqual(before.audit);
+    expect(after.program.notices).toEqual(before.program.notices);
   });
 
   it('allows Priya to reject an invalidated approval with rationale while evidence is still invalid', () => {

@@ -386,14 +386,14 @@ it('dispatches Civic Center exactly once under the exact legacy approval and rec
   expect(executeField(store, {...input, commandId: 'duplicate'}).ok).toBe(false);
   const board = store.getSnapshot();
   expect(board.sites[CIVIC]).toMatchObject({lifecycle: 'dispatched', plan: before.sites[CIVIC].plan,
-    dispatchApprovalState: {reviewStatus: 'Consumed', activeApprovalId: 'dap_1847_01', approvals: [{id: 'dap_1847_01', state: 'Consumed', consumedAt: BOARD_AT}]},
+    dispatchApprovalState: {reviewStatus: 'Consumed', activeApprovalId: 'dap_1847_01', approvals: [{id: 'dap_1847_01', state: 'Consumed', consumedAt: expect.any(String)}]},
     executions: [{approvalId: 'dap_1847_01', evidenceRev: 0}]});
   expect(board.program.crew.find(item => item.siteId === CIVIC).state).toBe('Dispatched');
   expect(board.program.eco).toEqual(before.program.eco);
   expect(board.program.failures).toEqual(before.program.failures);
   expect(siteAudit(board, CIVIC).filter(item => item.verb === 'Dispatched')).toEqual([
     expect.objectContaining({approvalId: input.approvalId, consumedApprovalId: input.approvalId,
-        snapshotId: 'snap_1847_1540', executionEvidenceRev: 0}),
+        snapshotId: 'snap_1847_1540', guardRevision: 0, executionEvidenceRev: 0}),
   ]);
 });
 

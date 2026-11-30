@@ -79,7 +79,7 @@ export function FieldStrip({board, site, actor, store, notify}) {
       {assignment && <p className="font-medium">Crew status: {assignment.state}</p>}
       {approvalReview?.status === 'Consumed' && <p role="status" className="font-medium">Dispatch authorization consumed.</p>}
       {approvalReview?.status === 'Consumed' && (
-        <p className="meta">Consumed approval: {approvalReview.approvalId} · guard {board.sites[site.id].dispatchApprovalState.guardRevision} · {formatDate(board.sites[site.id].dispatchApprovalState.approvals.find(item => item.id === approvalReview.approvalId)?.consumedAt, true)}</p>
+        <p className="meta">Consumed approval: {approvalReview.approvalId} · guard {board.sites[site.id].dispatchApprovalState.guardRevision} · {formatDate(approvalReview.consumedAt, true)}</p>
       )}
       {holdReason && <p id="field-hold-reason">{holdReason}</p>}
       {approvals.dispatch && <p className="meta">Dispatch approved by Priya Raman · {formatDate(approvals.dispatch.at, true)}</p>}

@@ -59,6 +59,18 @@ export function AuditPanel({board, site}) {
                             <dd>{event.executionEvidenceRev}</dd>
                           </div>
                         )}
+                        {event.consumedApprovalId != null && (
+                          <div>
+                            <dt className="meta">Consumed approval ID</dt>
+                            <dd>{event.consumedApprovalId}</dd>
+                          </div>
+                        )}
+                        {event.guardRevision != null && (
+                          <div>
+                            <dt className="meta">Approval guard revision</dt>
+                            <dd>{event.guardRevision}</dd>
+                          </div>
+                        )}
                       </dl>
                       {(event.rationale ?? decision?.rationale) && <p className="break-words">Rationale: {event.rationale ?? decision.rationale}</p>}
                       {snapshot && (
